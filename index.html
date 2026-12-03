@@ -1,4 +1,3 @@
-```
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,13 +6,21 @@
 <title>パニックす - ボールパズル</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#263b66,#101629 70%);color:white;font-family:Arial,"Noto Sans JP",sans-serif;display:flex;justify-content:center;padding:18px 8px}
-.game{width:100%;max-width:370px;text-align:center}
-h1{margin:4px 0 12px;font-size:25px;letter-spacing:2px;color:#eaf5ff;text-shadow:0 0 12px #49baff}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:9px}
+body{margin:0;min-height:100vh;background:
+ radial-gradient(ellipse at 50% -12%,rgba(48,155,255,.34),transparent 48%),
+ radial-gradient(circle at 8% 32%,rgba(0,225,255,.13),transparent 26%),
+ radial-gradient(circle at 94% 72%,rgba(154,70,255,.16),transparent 30%),
+ linear-gradient(145deg,#080f25 0%,#101a35 48%,#090d20 100%);
+ color:white;font-family:Arial,"Noto Sans JP",sans-serif;display:flex;justify-content:center;padding:18px 8px;position:relative;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;border-radius:50%;filter:blur(2px)}
+body:before{width:360px;height:360px;left:-230px;top:22%;border:1px solid rgba(68,190,255,.16);box-shadow:0 0 0 24px rgba(68,190,255,.025),0 0 0 54px rgba(68,190,255,.02),0 0 70px rgba(32,157,255,.12)}
+body:after{width:300px;height:300px;right:-210px;bottom:8%;border:1px solid rgba(178,103,255,.18);box-shadow:0 0 0 25px rgba(178,103,255,.025),0 0 0 55px rgba(178,103,255,.02),0 0 70px rgba(132,75,255,.12)}
+.game{width:100%;max-width:370px;text-align:center;position:relative;z-index:1}
+h1{margin:4px 0 12px;font-size:25px;letter-spacing:2px;color:#eaf5ff;text-shadow:0 0 8px #49baff,0 0 22px rgba(73,186,255,.55);}
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
 .info div{background:rgba(255,255,255,.09);border:1px solid rgba(120,190,255,.3);border-radius:10px;padding:8px 2px;font-size:12px}
 .info strong{display:block;font-size:19px;margin-top:3px}
-#game{width:min(320px,94vw);height:min(320px,94vw);display:block;margin:auto;background:linear-gradient(145deg,#182641,#101a30);border:2px solid #5279a9;border-radius:13px;box-shadow:0 0 22px rgba(55,160,255,.25);touch-action:none}
+#game{width:min(320px,94vw);height:min(320px,94vw);display:block;margin:auto;background:#0b1730;border:2px solid #6ab9ed;border-radius:13px;box-shadow:0 0 10px rgba(55,190,255,.42),0 0 28px rgba(55,160,255,.22),inset 0 0 22px rgba(43,154,255,.12);touch-action:none}
 .mission{width:min(320px,94vw);margin:10px auto 8px;padding:10px 12px;border:1px solid rgba(104,197,255,.5);border-radius:12px;background:linear-gradient(135deg,rgba(34,70,112,.9),rgba(22,31,59,.95));text-align:left}
 .mission-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#a9dfff}
 #missionStars{font-size:15px;color:#ffd95b}
@@ -26,6 +33,13 @@ h1{margin:4px 0 12px;font-size:25px;letter-spacing:2px;color:#eaf5ff;text-shadow
 #skillFill{height:100%;width:0%;background:linear-gradient(90deg,#38cfff,#bd65ff);box-shadow:0 0 12px #63caff;transition:width .2s}
 button{margin-top:8px;padding:11px 25px;border:0;border-radius:10px;background:linear-gradient(135deg,#42caff,#8463ff);color:white;font-weight:bold;font-size:15px;cursor:pointer}
 button:disabled{opacity:.4}
+.game-over-overlay{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px 16px;border:1px solid rgba(104,197,255,.65);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.97),rgba(5,10,27,.985) 72%);box-shadow:0 0 35px rgba(42,177,255,.28),inset 0 0 35px rgba(55,150,255,.12)}
+.game-over-content{width:100%;text-align:center}
+.game-over-title{font-size:23px;font-weight:900;letter-spacing:4px;color:#dff5ff;text-shadow:0 0 12px rgba(70,190,255,.8);margin-bottom:24px}
+.game-over-label{font-size:13px;letter-spacing:4px;color:#a8c8e8;margin-bottom:6px}
+#finalHighScore{font-size:25px;font-weight:900;color:#75e7ff;text-shadow:0 0 10px rgba(65,210,255,.55);margin:-14px 0 24px}
+#finalScore{font-size:clamp(48px,15vw,68px);line-height:1.1;font-weight:900;color:#ffe34d;text-shadow:0 0 8px rgba(255,220,55,.8),0 0 24px rgba(255,190,30,.45);margin:4px 0 24px;overflow-wrap:anywhere}
+#restartButton{display:block;margin:0 auto;padding:13px 30px;min-width:190px;border:1px solid rgba(255,235,140,.8);background:linear-gradient(135deg,#ffcf35,#f08a20);color:#202033;font-size:16px;box-shadow:0 0 18px rgba(255,193,48,.32)}
 #message{min-height:24px;margin-top:8px;color:#aeeaff;font-size:13px}
 .note{color:#a9bad5;font-size:11px;margin-top:8px}
 </style>
@@ -35,8 +49,9 @@ button:disabled{opacity:.4}
 <h1>⚡ PANIC PUZZLE ⚡</h1>
 <div class="info">
 <div>スコア<strong id="score">0</strong></div>
-<div>タイム<strong id="time">2:00</strong></div>
+<div>タイム<strong id="time">1:00</strong></div>
 <div>ボール<strong id="count">100</strong></div>
+<div>ハイスコア<strong id="highScore">0</strong></div>
 </div>
 <div class="mission">
 <div class="mission-top">
@@ -55,7 +70,16 @@ button:disabled{opacity:.4}
 <button id="skillButton" disabled>スキル発動！</button>
 <div id="message">同じ色のボールを3個以上つなげよう！</div>
 <div class="note">ボールをドラッグしてつなげてね</div>
-<button id="restartButton" style="display:none">もう一度プレイ</button>
+<div id="gameOverScreen" class="game-over-overlay" aria-live="polite">
+ <div class="game-over-content">
+  <div class="game-over-title">⚡ GAME OVER ⚡</div>
+  <div class="game-over-label">FINAL SCORE</div>
+  <div id="finalScore">0</div>
+  <div class="game-over-label">HIGH SCORE</div>
+  <div id="finalHighScore">0</div>
+  <button id="restartButton">もう一度プレイ</button>
+ </div>
+</div>
 </div>
 
 <script>
@@ -67,19 +91,29 @@ const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const W=320,H=320,R=14;
 const COLORS=["#ff4e70","#36caff","#ffe34d","#59e58b"];
-const PLAY_TIME=120000,SKILL_COOLDOWN=8000;
+const PLAY_TIME=60000,SKILL_COOLDOWN=3000;
 let balls=[],particles=[],rings=[],score=0,skill=0;
+let highScore=0;
+try{highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0}catch(e){highScore=0}
 let timeRemaining=PLAY_TIME,gameOver=false,lastFrameTime=0;
 let skillCooldown=0,chainMode=false,chainModeEnd=0;
-let selected=[],dragging=false,shake=0,flash=0;
+let selected=[],dragging=false,shake=0;
 let effectEnd=0,effectName="",laser=[];
+let blackHole=null,thunderBolts=[];
+let megaBlastTaps=0;
+let twoColorMode=false,twoColorPalette=[];
+let blastClearMode=false;
 let clearStreak=0,lastClearAt=0;
 let mission=null,previousMissionId=null,missionDeadline=0;
 let missionTotal=0,missionClearStreak=0,missionChainStreak=0;
 let missionColorCounts={};
 let missionTimeout=null;
 
-function makeBall(x,y,color){return{x,y,vx:(Math.random()-.5)*.5,vy:0,color,r:R,enlarged:false}}
+function makeBall(x,y,color){
+ const original=color||randomColor();
+ const shown=twoColorMode?twoColorPalette[Math.floor(Math.random()*twoColorPalette.length)]:original;
+ return{x,y,vx:(Math.random()-.5)*.5,vy:0,color:shown,restoreColor:twoColorMode?original:null,r:R,enlarged:false};
+}
 function randomColor(){return COLORS[Math.floor(Math.random()*COLORS.length)]}
 
 function createBalls(){
@@ -89,10 +123,20 @@ function createBalls(){
   balls.push(makeBall(start+col*spacing,start+row*spacing,randomColor()));
 }
 function replenishBalls(n){
+ // 補充ボールは10列に並べて画面上部から素早く落下させる
+ // 以前のように1列へ長く積み上げず、全消去後もすぐ次の操作を始められる
  let minY=0;
  for(const b of balls)minY=Math.min(minY,b.y);
+ const columns=10;
+ const spacing=(W-31)/9;
  for(let i=0;i<n;i++){
-  balls.push(makeBall(R+Math.random()*(W-R*2),minY-R*2-3-i*(R*2+3),randomColor()));
+  const col=i%columns;
+  const row=Math.floor(i/columns);
+  const x=15.5+col*spacing;
+  const y=minY-R-3-row*(R*2+1);
+  const ball=makeBall(x,y,randomColor());
+  ball.vy=6.5;
+  balls.push(ball);
  }
 }
 function keepInside(b){
@@ -117,6 +161,22 @@ function solveCollisions(){
 }
 function physics(dt){
  const step=Math.min(dt/16.67,1.5);
+ // ブラックホール発動中は全ボールを中央へ吸い寄せる
+ if(blackHole){
+  const elapsed=Date.now()-blackHole.start;
+  for(const b of balls){
+   b.x+=(W/2-b.x)*Math.min(.22*step,.42);
+   b.y+=(H/2-b.y)*Math.min(.22*step,.42);
+   b.vx*=.65;b.vy*=.65;
+  }
+  if(elapsed>=blackHole.duration){
+   const swallowed=[...balls];blackHole=null;
+   clearBalls(swallowed);
+   rings.push({x:W/2,y:H/2,radius:12,life:1.4,color:"#bd75ff"});
+   shake=18;
+  }
+  return;
+ }
  for(const b of balls){
   b.vy=Math.min(7,b.vy+.22*step);
   b.vx*=Math.pow(.999,step);b.vy*=Math.pow(.9995,step);
@@ -126,28 +186,43 @@ function physics(dt){
 }
 function drawBall(b){
  const r=b.r,g=ctx.createRadialGradient(b.x-r*.35,b.y-r*.4,r*.08,b.x,b.y,r*1.15);
- g.addColorStop(0,"#fff");g.addColorStop(.16,b.color);g.addColorStop(.72,b.color);g.addColorStop(1,"rgba(0,0,0,.48)");
- ctx.save();ctx.shadowColor=b.color;ctx.shadowBlur=7;
+ g.addColorStop(0,"#e8f1ff");g.addColorStop(.16,b.color);g.addColorStop(.72,b.color);g.addColorStop(1,"rgba(0,0,0,.48)");
+ ctx.save();ctx.shadowColor=b.color;ctx.shadowBlur=2;
  ctx.beginPath();ctx.arc(b.x,b.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
- ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(b.x-r*.28,b.y-r*.42,r*.36,r*.19,-.45,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.55)";ctx.fill();
+ ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(b.x-r*.28,b.y-r*.42,r*.36,r*.19,-.45,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.35)";ctx.fill();
  ctx.restore();
 }
 function drawSelection(){
  if(!selected.length)return;
+ ctx.save();
+ // 選択中のボールを線でつなぎ、ボールの上に見えるように描画
  if(selected.length>1){
-  ctx.save();ctx.beginPath();
+  ctx.beginPath();
   selected.forEach((b,i)=>i?ctx.lineTo(b.x,b.y):ctx.moveTo(b.x,b.y));
-  ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="rgba(255,255,255,.4)";
-  ctx.lineWidth=12;ctx.shadowColor="#fff";ctx.shadowBlur=15;ctx.stroke();
-  ctx.shadowBlur=0;ctx.strokeStyle="#43eaff";ctx.lineWidth=3;ctx.stroke();ctx.restore();
+  ctx.lineCap="round";ctx.lineJoin="round";
+  // 白い接続線に、薄い水色の控えめな光を重ねる
+  ctx.save();
+  ctx.shadowColor="rgba(105,220,255,.55)";ctx.shadowBlur=7;
+  ctx.strokeStyle="rgba(135,225,255,.42)";ctx.lineWidth=6;ctx.stroke();
+  ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(255,255,255,.98)";ctx.lineWidth=3;ctx.stroke();
+  ctx.restore();
  }
- selected.forEach((b,i)=>{
-  ctx.save();ctx.beginPath();ctx.arc(b.x,b.y,b.r+4,0,Math.PI*2);
-  ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.shadowColor="#43eaff";ctx.shadowBlur=12;ctx.stroke();
-  ctx.shadowBlur=0;ctx.beginPath();ctx.arc(b.x+b.r*.65,b.y-b.r*.65,7,0,Math.PI*2);
-  ctx.fillStyle="#fff";ctx.fill();ctx.fillStyle="#14243c";ctx.font="bold 9px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
-  ctx.fillText(String(i+1),b.x+b.r*.65,b.y-b.r*.65);ctx.restore();
+ selected.forEach((b)=>{
+  ctx.beginPath();ctx.arc(b.x,b.y,b.r+2,0,Math.PI*2);
+  ctx.strokeStyle="rgba(255,255,255,.72)";ctx.lineWidth=1.2;ctx.stroke();
  });
+ // 現在つながっている個数を、最後に選んだボールのそばに小さく表示
+ const last=selected[selected.length-1];
+ const label=String(selected.length);
+ const badgeX=Math.min(W-13,Math.max(13,last.x+last.r*.8));
+ const badgeY=Math.max(13,last.y-last.r*.8);
+ ctx.font="bold 12px Arial";ctx.textAlign="center";ctx.textBaseline="middle";
+ // 枠や背景は付けず、数字だけを見やすく表示
+ ctx.lineWidth=2.5;ctx.strokeStyle="rgba(10,22,40,.8)";
+ ctx.strokeText(label,badgeX,badgeY+.3);
+ ctx.fillStyle="#ffffff";ctx.fillText(label,badgeX,badgeY+.3);
+ ctx.restore();
 }
 function addParticles(x,y,color){
  for(let i=0;i<9;i++){const a=Math.random()*Math.PI*2,s=1+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,color})}
@@ -157,19 +232,83 @@ function updateEffects(dt){
  particles=particles.filter(p=>p.life>0);
  for(const r of rings){r.radius+=dt*.04;r.life-=dt*.001}
  rings=rings.filter(r=>r.life>0);
- shake*=.85;flash*=.86;
+ for(const bolt of thunderBolts)bolt.life-=dt*.003;
+ thunderBolts=thunderBolts.filter(b=>b.life>0);
+ shake*=.85;
 }
 function drawEffects(){
  for(const p of particles){ctx.globalAlpha=Math.max(0,p.life);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,3*p.life,0,Math.PI*2);ctx.fill()}
  ctx.globalAlpha=1;
  for(const r of rings){ctx.globalAlpha=r.life;ctx.strokeStyle=r.color;ctx.lineWidth=3;ctx.beginPath();ctx.arc(r.x,r.y,r.radius,0,Math.PI*2);ctx.stroke()}
  ctx.globalAlpha=1;
- if(laser.length){ctx.save();ctx.strokeStyle="#fff";ctx.shadowColor="#55ddff";ctx.shadowBlur=15;ctx.lineWidth=3;for(const l of laser){ctx.beginPath();ctx.moveTo(l.x1,l.y);ctx.lineTo(l.x2,l.y);ctx.stroke()}ctx.restore()}
- if(flash>.02){ctx.fillStyle=`rgba(255,255,255,${flash*.25})`;ctx.fillRect(0,0,W,H)}
+ if(laser.length){ctx.save();ctx.strokeStyle="#fff";ctx.shadowColor="#55ddff";ctx.shadowBlur=15;ctx.lineWidth=3;for(const l of laser){ctx.beginPath();ctx.moveTo(l.x1,l.y1);ctx.lineTo(l.x2,l.y2);ctx.stroke()}ctx.restore()}
+ if(thunderBolts.length){
+  ctx.save();ctx.lineCap="round";ctx.lineJoin="round";
+  for(const bolt of thunderBolts){
+   ctx.globalAlpha=Math.max(0,bolt.life);ctx.strokeStyle="#eafcff";ctx.shadowColor="#63dfff";ctx.shadowBlur=13;ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.moveTo(bolt.points[0].x,bolt.points[0].y);
+   for(let i=1;i<bolt.points.length;i++)ctx.lineTo(bolt.points[i].x,bolt.points[i].y);
+   ctx.stroke();
+  }
+  ctx.restore();ctx.globalAlpha=1;
+ }
+ if(blackHole){
+  const t=(Date.now()-blackHole.start)/blackHole.duration;
+  ctx.save();ctx.translate(W/2,H/2);ctx.rotate(t*12);
+  for(let i=0;i<3;i++){
+   ctx.beginPath();ctx.ellipse(0,0,18+t*32+i*8,7+t*13+i*5,t*.8+i*.7,0,Math.PI*2);
+   ctx.strokeStyle=i===0?"#fff":"#b76cff";ctx.lineWidth=2.5;ctx.globalAlpha=.9-t*.35;ctx.shadowColor="#a855ff";ctx.shadowBlur=12;ctx.stroke();
+  }
+  ctx.restore();ctx.globalAlpha=1;
+ }
+}
+function drawArenaBackground(){
+ // サイバーアリーナ風の背景。ボールの視認性を優先して模様は控えめにする
+ ctx.save();
+ const base=ctx.createLinearGradient(0,0,W,H);
+ base.addColorStop(0,"#102746");base.addColorStop(.48,"#0b1931");base.addColorStop(1,"#11112d");
+ ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+ const glow1=ctx.createRadialGradient(55,48,2,55,48,150);
+ glow1.addColorStop(0,"rgba(25,177,255,.19)");glow1.addColorStop(1,"rgba(25,177,255,0)");
+ ctx.fillStyle=glow1;ctx.fillRect(0,0,W,H);
+ const glow2=ctx.createRadialGradient(280,270,3,280,270,145);
+ glow2.addColorStop(0,"rgba(151,76,255,.16)");glow2.addColorStop(1,"rgba(151,76,255,0)");
+ ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
+ // 細いテックグリッド
+ ctx.lineWidth=.55;ctx.strokeStyle="rgba(104,184,235,.105)";
+ for(let x=16;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+ for(let y=16;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+ // 中央の薄い照準リング
+ ctx.strokeStyle="rgba(91,190,255,.09)";ctx.lineWidth=1;
+ for(const r of [62,104,146]){ctx.beginPath();ctx.arc(W/2,H/2,r,0,Math.PI*2);ctx.stroke()}
+ // 回路パターンを四隅に配置
+ ctx.strokeStyle="rgba(76,201,255,.22)";ctx.lineWidth=1.2;
+ const circuits=[
+  [[0,52],[22,52],[22,34],[48,34],[48,18],[76,18]],
+  [[320,68],[296,68],[296,88],[278,88],[278,104],[258,104]],
+  [[0,258],[18,258],[18,278],[42,278],[42,298],[70,298]],
+  [[320,250],[300,250],[300,270],[280,270],[280,292],[254,292]]
+ ];
+ for(const pts of circuits){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.stroke();for(const [x,y] of [pts[0],pts[pts.length-1]]){ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle="rgba(116,220,255,.55)";ctx.fill()}}
+ // 小さな星状ライト（位置固定でちらつかない）
+ for(let i=0;i<34;i++){
+  const x=(i*73+19)%W,y=(i*47+13)%H;
+  const alpha=.16+((i*7)%5)*.035;
+  ctx.fillStyle=`rgba(170,224,255,${alpha})`;ctx.fillRect(x,y,1.4,1.4);
+ }
+ // 画面内側のHUDコーナー
+ ctx.strokeStyle="rgba(103,215,255,.45)";ctx.lineWidth=2;
+ const corners=[[[8,24],[8,8],[24,8]],[[296,8],[312,8],[312,24]],[[8,296],[8,312],[24,312]],[[296,312],[312,312],[312,296]]];
+ for(const c of corners){ctx.beginPath();ctx.moveTo(c[0][0],c[0][1]);ctx.lineTo(c[1][0],c[1][1]);ctx.lineTo(c[2][0],c[2][1]);ctx.stroke()}
+ // 下端の走査ライン
+ const scan=ctx.createLinearGradient(0,H-5,0,H);
+ scan.addColorStop(0,"rgba(66,192,255,0)");scan.addColorStop(1,"rgba(66,192,255,.22)");
+ ctx.fillStyle=scan;ctx.fillRect(0,H-5,W,5);
+ ctx.restore();
 }
 function draw(){
  ctx.save();if(shake>1)ctx.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);
- ctx.clearRect(-10,-10,W+20,H+20);drawSelection();for(const b of balls)drawBall(b);drawEffects();ctx.restore();
+ ctx.clearRect(-10,-10,W+20,H+20);drawArenaBackground();for(const b of balls)drawBall(b);drawSelection();drawEffects();ctx.restore();
 }
 function formatTime(ms){
  const s=Math.max(0,Math.ceil(ms/1000));
@@ -177,6 +316,7 @@ function formatTime(ms){
 }
 function updateInfo(){
  document.getElementById("score").textContent=score;
+ document.getElementById("highScore").textContent=highScore.toLocaleString("ja-JP");
  document.getElementById("time").textContent=formatTime(timeRemaining);
  document.getElementById("count").textContent=balls.length;
  document.getElementById("skillText").textContent=skill+"%";
@@ -217,7 +357,7 @@ const MISSION_POOL=[
  {id:"s5d",star:5,text:"連続で12回消去する",type:"streak",target:12},
  {id:"s5e",star:5,text:"25秒以内に合計50個消す",type:"total",target:50,limit:25}
 ];
-const MISSION_BONUS=[0,2,3,5,7,10];
+const MISSION_BONUS=[0,1,2,3,4,5];
 
 function chooseMission(){
  const weights=[0,35,28,20,14,3];
@@ -263,7 +403,7 @@ function missionClear(){
  document.getElementById("message").textContent="🎉 MISSION CLEAR!! ＋"+MISSION_BONUS[completed.star]+"秒";
  document.getElementById("missionText").textContent="MISSION CLEAR!!";
  document.getElementById("missionTimer").textContent="タイムボーナス獲得！";
- flash=.9;shake=10;
+ shake=10;
  missionTimeout=setTimeout(()=>{if(!gameOver)showMission()},1000);
 }
 function missionFail(){
@@ -325,25 +465,41 @@ function endGame(){
  if(gameOver)return;
  gameOver=true;timeRemaining=0;selected=[];dragging=false;
  clearTimeout(missionTimeout);
- document.getElementById("message").textContent="TIME UP! 最終スコア："+score;
+ document.getElementById("message").textContent="GAME OVER";
  document.getElementById("missionText").textContent="GAME OVER";
  document.getElementById("missionTimer").textContent="おつかれさま！";
- document.getElementById("restartButton").style.display="inline-block";
+ if(score>highScore){
+  highScore=score;
+  try{localStorage.setItem("panicPuzzleHighScore",String(highScore))}catch(e){}
+ }
+ document.getElementById("finalScore").textContent=score.toLocaleString("ja-JP");
+ document.getElementById("finalHighScore").textContent=highScore.toLocaleString("ja-JP");
+ document.getElementById("gameOverScreen").style.display="flex";
  updateInfo();
 }
 function restartGame(){
  clearTimeout(missionTimeout);
- particles=[];rings=[];score=0;skill=0;timeRemaining=PLAY_TIME;gameOver=false;
- skillCooldown=0;chainMode=false;chainModeEnd=0;effectEnd=0;effectName="";
+ particles=[];rings=[];thunderBolts=[];blackHole=null;score=0;skill=0;timeRemaining=PLAY_TIME;gameOver=false;
+ skillCooldown=0;chainMode=false;chainModeEnd=0;effectEnd=0;effectName="";megaBlastTaps=0;twoColorMode=false;twoColorPalette=[];blastClearMode=false;
  clearStreak=0;lastClearAt=0;previousMissionId=null;
- document.getElementById("restartButton").style.display="none";
+ document.getElementById("gameOverScreen").style.display="none";
  document.getElementById("message").textContent="同じ色のボールを3個以上つなげよう！";
  createBalls();showMission();updateInfo();lastFrameTime=0;
 }
 
 function clearBalls(list){
- const unique=[...new Set(list)];
+ let unique=[...new Set(list)];
  if(unique.length<1)return;
+ if(blastClearMode){
+  const around=[];
+  for(const source of unique){
+   for(const other of balls){
+    if(unique.includes(other)||around.includes(other))continue;
+    if(Math.hypot(source.x-other.x,source.y-other.y)<=R*2.55)around.push(other);
+   }
+  }
+  unique=unique.concat(around);
+ }
  for(const b of unique){addParticles(b.x,b.y,b.color);rings.push({x:b.x,y:b.y,radius:5,life:1,color:b.color})}
  balls=balls.filter(b=>!unique.includes(b));
  const amount=unique.length;
@@ -353,10 +509,10 @@ function clearBalls(list){
  updateMissionOnClear(unique);
  if(skillCooldown<=0)skill=Math.min(100,skill+amount*5);
  replenishBalls(amount);
- shake=Math.min(9,amount*.5);flash=.35;updateInfo();
+ shake=Math.min(9,amount*.5);updateInfo();
 }
 function neighbors(a,b){
- const dx=a.x-b.x,dy=a.y-b.y,range=(a.r+b.r)*1.45;
+ const dx=a.x-b.x,dy=a.y-b.y,range=(a.r+b.r)*1.7;
  return dx*dx+dy*dy<=range*range;
 }
 function chainNeighbors(a,b){
@@ -365,11 +521,17 @@ function chainNeighbors(a,b){
 }
 function findBall(x,y){
  let found=null,best=Infinity;
- for(const b of balls){const dx=x-b.x,dy=y-b.y,d=dx*dx+dy*dy;if(d<(b.r+9)*(b.r+9)&&d<best){found=b;best=d}}
+ for(const b of balls){const dx=x-b.x,dy=y-b.y,d=dx*dx+dy*dy;if(d<(b.r+12)*(b.r+12)&&d<best){found=b;best=d}}
  return found;
 }
 function addSelection(b){
- if(!b||selected.includes(b))return;
+ if(!b)return;
+ // すでに選択したボールへ戻ってなぞると、その位置より後ろの選択を取り消す
+ const existingIndex=selected.indexOf(b);
+ if(existingIndex!==-1){
+  if(existingIndex<selected.length-1)selected=selected.slice(0,existingIndex+1);
+  return;
+ }
  if(!selected.length){selected.push(b);return}
  const last=selected[selected.length-1];
  if(b.color===last.color&&neighbors(last,b))selected.push(b);
@@ -380,7 +542,13 @@ function getPosition(e){
 }
 canvas.addEventListener("pointerdown",e=>{
  e.preventDefault();if(gameOver)return;
- const p=getPosition(e),b=findBall(p.x,p.y);if(!b)return;
+ const p=getPosition(e);
+ if(megaBlastTaps>0){
+  triggerMegaBlast(p.x,p.y);
+  canvas.setPointerCapture(e.pointerId);
+  return;
+ }
+ const b=findBall(p.x,p.y);if(!b)return;
  dragging=true;selected=[];addSelection(b);canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
@@ -404,6 +572,35 @@ function finishSelection(){
 canvas.addEventListener("pointerup",finishSelection);
 canvas.addEventListener("pointercancel",finishSelection);
 
+function triggerMegaBlast(x,y){
+ // タップした場所を中心に爆発。5回タップするまで連続で狙える
+ const radius=62;
+ const targets=balls.filter(b=>Math.hypot(b.x-x,b.y-y)<=radius);
+ for(let i=0;i<4;i++)rings.push({x,y,radius:8+i*9,life:1.15-i*.12,color:i%2?"#fff":"#59dfff"});
+ for(let i=0;i<24;i++){
+  const a=Math.PI*2*i/24,s=2+Math.random()*4;
+  particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.25,color:i%3===0?"#fff":"#66ddff"});
+ }
+ if(targets.length)clearBalls(targets);
+ shake=17;
+ megaBlastTaps--;
+ document.getElementById("message").textContent=megaBlastTaps>0?`💥 MEGA BLAST!! あと${megaBlastTaps}回タップ！`:"💥 MEGA BLAST!! 5回発射完了！";
+ if(megaBlastTaps===0)effectEnd=Date.now()+1200;
+ updateInfo();
+}
+function pointSegmentDistance(px,py,x1,y1,x2,y2){
+ const dx=x2-x1,dy=y2-y1,len=dx*dx+dy*dy;
+ if(!len)return Math.hypot(px-x1,py-y1);
+ const t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/len));
+ return Math.hypot(px-(x1+t*dx),py-(y1+t*dy));
+}
+function randomEdgePoint(){
+ const side=Math.floor(Math.random()*4),v=Math.random();
+ if(side===0)return{x:v*W,y:0};
+ if(side===1)return{x:W,y:v*H};
+ if(side===2)return{x:v*W,y:H};
+ return{x:0,y:v*H};
+}
 function setEffect(name,duration){
  effectName=name;effectEnd=Date.now()+duration;
  document.getElementById("message").textContent=name;
@@ -411,29 +608,59 @@ function setEffect(name,duration){
 function useSkill(){
  if(skill<100||skillCooldown>0||gameOver)return;
  skill=0;skillCooldown=SKILL_COOLDOWN;
- const type=Math.floor(Math.random()*5);
+ // 大量消去系の新スキル5種類だけからランダム発動
+ const type=Math.floor(Math.random()*7);
  if(type===0){
-  const chosen=[...COLORS].sort(()=>Math.random()-.5).slice(0,2);
-  for(const b of balls)b.color=chosen[Math.floor(Math.random()*2)];
-  setEffect("🌈 2色モード！ 8秒間",8000);
+  // メガブラスト：プレイヤーが好きな場所を5回タップして爆発させる
+  megaBlastTaps=5;
+  effectEnd=0;
+  setEffect("💥 MEGA BLAST!! 爆発させたい場所を5回タップ！",100000);
  }else if(type===1){
-  chainMode=true;chainModeEnd=Date.now()+12000;
-  setEffect("⚡ 連鎖モード！ 12秒間",12000);
+  // レーザービーム：ランダムな方向から5本のレーザーを発射
+  laser=[];
+  const targets=new Set();
+  for(let i=0;i<5;i++){
+   let a=randomEdgePoint(),b=randomEdgePoint();
+   let tries=0;
+   while(Math.hypot(a.x-b.x,a.y-b.y)<W*.45&&tries++<10)b=randomEdgePoint();
+   const line={x1:a.x,y1:a.y,x2:b.x,y2:b.y};laser.push(line);
+   for(const ball of balls)if(pointSegmentDistance(ball.x,ball.y,line.x1,line.y1,line.x2,line.y2)<=R+7)targets.add(ball);
+  }
+  clearBalls([...targets]);
+  setTimeout(()=>{laser=[]},750);
+  shake=16;setEffect("🔫 LASER BEAM!! 5方向から発射！",1600);
  }else if(type===2){
-  const chosen=[...balls].sort(()=>Math.random()-.5).slice(0,8);
-  for(const b of chosen){b.enlarged=true;b.r=R*1.45}
-  setEffect("🔵 ボール巨大化！ 8秒間",8000);
+  // サンダーストーム：ランダムな30個へ雷を落とす
+  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,30);
+  for(const b of targets){
+   const points=[{x:b.x+(Math.random()-.5)*45,y:0}];
+   let x=points[0].x;
+   for(let y=35;y<b.y;y+=35){x+=(Math.random()-.5)*35;points.push({x,y});}
+   points.push({x:b.x,y:b.y});thunderBolts.push({points,life:1});
+  }
+  clearBalls(targets);shake=16;
+  setEffect("⚡ THUNDER STORM!! 30個消去！",1800);
  }else if(type===3){
-  const sorted=[...balls].sort((a,b)=>a.y-b.y);
-  const y1=sorted[Math.floor(sorted.length*.4)]?.y??H/2;
-  const y2=sorted[Math.floor(sorted.length*.6)]?.y??H/2;
-  clearBalls(balls.filter(b=>Math.abs(b.y-y1)<R*1.5||Math.abs(b.y-y2)<R*1.5));
-  laser=[{x1:0,x2:W,y:y1},{x1:0,x2:W,y:y2}];setTimeout(()=>laser=[],500);
-  setEffect("💥 横2列クリア！",1500);
+  // レインボーウェーブ：画面全体のボールを一掃
+  const targets=[...balls];
+  for(let i=0;i<7;i++)rings.push({x:W/2,y:H/2,radius:8+i*7,life:1.5,color:COLORS[i%COLORS.length]});
+  clearBalls(targets);shake=20;
+  setEffect("🌈 RAINBOW WAVE!! 全消去！",2200);
+ }else if(type===4){
+  // ブラックホール：吸い寄せてからまとめて消去
+  blackHole={start:Date.now(),duration:850};
+  rings.push({x:W/2,y:H/2,radius:12,life:1.5,color:"#bd75ff"});
+  setEffect("🌀 BLACK HOLE!! 吸い込み中！",1800);
+ }else if(type===5){
+  // 2色モード：4色の中から2色を選び、8秒間その2色だけにする
+  twoColorPalette=[...COLORS].sort(()=>Math.random()-.5).slice(0,2);
+  twoColorMode=true;
+  for(const b of balls){b.restoreColor=b.color;b.color=twoColorPalette[Math.floor(Math.random()*2)];}
+  setEffect("🎨 TWO COLOR!! 8秒間2色モード！",8000);
  }else{
-  clearBalls(balls.filter(b=>(b.x-W/2)**2+(b.y-H/2)**2<=105*105));
-  rings.push({x:W/2,y:H/2,radius:10,life:1,color:"#fff"});
-  setEffect("🌟 センタークリア！",1500);
+  // 爆風連鎖：消したボールの周囲も一緒に消す
+  blastClearMode=true;
+  setEffect("💥 BLAST CHAIN!! 消した周りも消える！",8000);
  }
  updateInfo();
 }
@@ -447,6 +674,12 @@ function checkEffect(){
   effectEnd=0;
   if(effectName.includes("巨大化"))for(const b of balls)if(b.enlarged){b.enlarged=false;b.r=R}
   if(effectName.includes("連鎖")){chainMode=false;chainModeEnd=0}
+  if(twoColorMode){
+   twoColorMode=false;
+   for(const b of balls){if(b.restoreColor){b.color=b.restoreColor;b.restoreColor=null;}}
+   twoColorPalette=[];
+  }
+  if(blastClearMode)blastClearMode=false;
   effectName="";
   if(!gameOver)document.getElementById("message").textContent="同じ色のボールを3個以上つなげよう！";
  }

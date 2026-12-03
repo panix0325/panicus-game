@@ -97,7 +97,7 @@ let highScore=0;
 try{highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0}catch(e){highScore=0}
 let timeRemaining=PLAY_TIME,gameOver=false,lastFrameTime=0;
 let skillCooldown=0,chainMode=false,chainModeEnd=0;
-let selected=[],dragging=false,shake=0;
+let selected=[],dragging=false,shake=0,lastPointer=null,backtrackLock=null;
 let effectEnd=0,effectName="",laser=[];
 let blackHole=null,thunderBolts=[];
 let megaBlastTaps=0;
@@ -512,7 +512,7 @@ function clearBalls(list){
  shake=Math.min(9,amount*.5);updateInfo();
 }
 function neighbors(a,b){
- const dx=a.x-b.x,dy=a.y-b.y,range=(a.r+b.r)*1.7;
+ const dx=a.x-b.x,dy=a.y-b.y,range=(a.r+b.r)*2.15;
  return dx*dx+dy*dy<=range*range;
 }
 function chainNeighbors(a,b){
@@ -521,17 +521,22 @@ function chainNeighbors(a,b){
 }
 function findBall(x,y){
  let found=null,best=Infinity;
- for(const b of balls){const dx=x-b.x,dy=y-b.y,d=dx*dx+dy*dy;if(d<(b.r+12)*(b.r+12)&&d<best){found=b;best=d}}
+ for(const b of balls){const dx=x-b.x,dy=y-b.y,d=dx*dx+dy*dy;if(d<(b.r+21)*(b.r+21)&&d<best){found=b;best=d}}
  return found;
 }
 function addSelection(b){
  if(!b)return;
- // すでに選択したボールへ戻ってなぞると、その位置より後ろの選択を取り消す
+ // つなぎ戻しは一度の操作で1個だけ。ポインターが同じボール上に
+ // 留まっている間に、連続して複数個消えないようにする。
  const existingIndex=selected.indexOf(b);
  if(existingIndex!==-1){
-  if(existingIndex<selected.length-1)selected=selected.slice(0,existingIndex+1);
+  if(existingIndex<selected.length-1&&backtrackLock!==b){
+   selected.pop();
+   backtrackLock=b;
+  }
   return;
  }
+ backtrackLock=null;
  if(!selected.length){selected.push(b);return}
  const last=selected[selected.length-1];
  if(b.color===last.color&&neighbors(last,b))selected.push(b);
@@ -549,11 +554,22 @@ canvas.addEventListener("pointerdown",e=>{
   return;
  }
  const b=findBall(p.x,p.y);if(!b)return;
- dragging=true;selected=[];addSelection(b);canvas.setPointerCapture(e.pointerId);
+ dragging=true;selected=[];backtrackLock=null;lastPointer=p;addSelection(b);canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
  if(!dragging||gameOver)return;
- const p=getPosition(e);addSelection(findBall(p.x,p.y));
+ const p=getPosition(e);
+ // 大まかなドラッグでも拾いやすいよう、ポインター近くの同色ボールを補助的に選択
+ let candidate=findBall(p.x,p.y);
+ if(!candidate&&selected.length){
+  const last=selected[selected.length-1];let best=Infinity;
+  for(const b of balls){
+   if(selected.includes(b)||b.color!==last.color||!neighbors(last,b))continue;
+   const d=Math.hypot(b.x-p.x,b.y-p.y);
+   if(d<Math.max(42,b.r+27)&&d<best){candidate=b;best=d;}
+  }
+ }
+ addSelection(candidate);lastPointer=p;
 });
 function finishSelection(){
  if(!gameOver&&selected.length>=3){
@@ -567,7 +583,7 @@ function finishSelection(){
   }
   clearBalls(clearing);
  }
- selected=[];dragging=false;
+ selected=[];dragging=false;lastPointer=null;backtrackLock=null;
 }
 canvas.addEventListener("pointerup",finishSelection);
 canvas.addEventListener("pointercancel",finishSelection);

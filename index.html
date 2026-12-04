@@ -38,7 +38,7 @@ button{margin-top:8px;padding:11px 25px;border:0;border-radius:10px;background:l
 button:disabled{opacity:.4}
 .game-over-overlay{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px 16px;border:1px solid rgba(104,197,255,.65);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.97),rgba(5,10,27,.985) 72%);box-shadow:0 0 35px rgba(42,177,255,.28),inset 0 0 35px rgba(55,150,255,.12)}
 .game-over-content{width:100%;text-align:center}
-.start-overlay{display:flex;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100%;transform:none;z-index:30;align-items:center;justify-content:center;padding:24px 20px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.99),rgba(5,10,27,1) 72%);box-shadow:none}
+.start-overlay{display:flex;position:fixed;overflow-y:auto;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100%;transform:none;z-index:30;align-items:center;justify-content:center;padding:24px 20px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.99),rgba(5,10,27,1) 72%);box-shadow:none}
 .start-content{width:100%;text-align:center}
 .start-title{font-size:22px;font-weight:900;letter-spacing:3px;color:#dff5ff;text-shadow:0 0 12px rgba(70,190,255,.8);margin-bottom:16px}
 .sound-settings{width:min(290px,88vw);margin:0 auto 16px;padding:11px 12px;border:1px solid rgba(105,205,255,.38);border-radius:12px;background:rgba(13,31,58,.82);box-shadow:inset 0 0 12px rgba(55,160,255,.08)}
@@ -46,13 +46,24 @@ button:disabled{opacity:.4}
 .start-high-label{font-size:14px;letter-spacing:4px;color:#ffeaa0;margin-bottom:8px}
 #startHighScore{font-size:clamp(36px,10vw,68px);line-height:1.08;font-weight:900;color:#ffe34d;text-shadow:0 0 9px rgba(255,220,55,.85),0 0 26px rgba(255,190,30,.5);margin:0 0 28px;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;letter-spacing:-1px}
 .start-previous-label{font-size:12px;color:#a8c8e8;letter-spacing:2px;margin-bottom:5px}
-#previousScore{font-size:25px;font-weight:800;color:#d8eaff;margin-bottom:20px}
+#previousScore{font-size:25px;font-weight:800;color:#d8eaff;margin-bottom:14px}
+.ranking-panel{width:min(290px,88vw);margin:0 auto 16px;padding:10px 12px;border:1px solid rgba(255,211,94,.42);border-radius:12px;background:linear-gradient(135deg,rgba(57,48,76,.82),rgba(15,30,56,.9));text-align:left;box-shadow:inset 0 0 14px rgba(255,202,75,.06)}
+.ranking-title{text-align:center;color:#ffe38a;font-size:13px;font-weight:900;letter-spacing:2px;margin-bottom:7px}
+.ranking-row{display:flex;justify-content:space-between;gap:10px;padding:4px 2px;border-bottom:1px solid rgba(190,210,240,.12);font-size:12px;color:#e4efff}
+.ranking-row:last-child{border-bottom:0}
+.ranking-rank{color:#ffd66b;font-weight:900;min-width:34px}
+.ranking-empty{text-align:center;color:#a9bad5;font-size:11px;padding:6px 0}
 .skill-select-wrap{width:min(290px,88vw);margin:0 auto 18px;text-align:left}
 .skill-select-label{display:block;margin-bottom:8px;text-align:center;color:#bfeaff;font-size:13px;font-weight:800;letter-spacing:1px}
 #skillSelect{display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(105,205,255,.75);border-radius:11px;background:#142746;color:#fff;font-size:15px;font-weight:800;outline:none;box-shadow:0 0 14px rgba(65,185,255,.18)}
 #skillSelect option{background:#142746;color:#fff}
 .skill-description{margin-top:9px;padding:10px 12px;border:1px solid rgba(105,205,255,.38);border-radius:10px;background:rgba(13,31,58,.82);color:#d8edff;font-size:12px;line-height:1.55;text-align:left;min-height:58px;box-shadow:inset 0 0 12px rgba(55,160,255,.08)}
 .skill-description strong{display:block;color:#7fe1ff;font-size:13px;margin-bottom:3px}
+.player-name-wrap{width:min(290px,88vw);margin:0 auto 12px;text-align:left}
+.player-name-wrap label{display:block;text-align:center;color:#bfeaff;font-size:13px;font-weight:800;margin-bottom:7px}
+#playerNameInput{display:block;width:100%;padding:11px 13px;border:1px solid rgba(105,205,255,.65);border-radius:10px;background:#142746;color:#fff;font-size:16px;font-weight:700;text-align:center;outline:none}
+#playerNameInput:focus{border-color:#ffe38a;box-shadow:0 0 12px rgba(255,220,110,.2)}
+#playerNameStatus{min-height:15px;margin-top:4px;text-align:center;color:#a9bad5;font-size:10px}
 #playButton{display:block;margin:0 auto;padding:13px 30px;min-width:190px;border:1px solid rgba(255,235,140,.8);background:linear-gradient(135deg,#ffcf35,#f08a20);color:#202033;font-size:17px;box-shadow:0 0 18px rgba(255,193,48,.32)}
 .game-over-title{font-size:23px;font-weight:900;letter-spacing:4px;color:#dff5ff;text-shadow:0 0 12px rgba(70,190,255,.8);margin-bottom:24px}
 .game-over-label{font-size:13px;letter-spacing:4px;color:#a8c8e8;margin-bottom:6px}
@@ -102,6 +113,12 @@ button:disabled{opacity:.4}
   <div id="startHighScore">0</div>
   <div class="start-previous-label">前回のスコア</div>
   <div id="previousScore">0</div>
+  <div class="ranking-panel"><div class="ranking-title">🏆 TOP 5 RANKING</div><div id="rankingList" class="ranking-empty">まだ記録がありません</div></div>
+  <div class="player-name-wrap">
+   <label for="playerNameInput">🏷️ ランキングに表示する名前</label>
+   <input id="playerNameInput" type="text" maxlength="16" value="player" autocomplete="nickname" placeholder="player">
+   <div id="playerNameStatus">最初の名前は「player」です（16文字まで）</div>
+  </div>
   <div class="skill-select-wrap">
    <label class="skill-select-label" for="skillSelect">✨ 使用するスキルを選択</label>
    <select id="skillSelect">
@@ -126,6 +143,7 @@ button:disabled{opacity:.4}
   <div id="finalScore">0</div>
   <div class="game-over-label">HIGH SCORE</div>
   <div id="finalHighScore">0</div>
+  <div class="ranking-panel"><div class="ranking-title">🏆 TOP 5 RANKING</div><div id="gameOverRankingList" class="ranking-empty">ランキング集計中...</div></div>
   <button id="restartButton">もう一度プレイ</button>
  </div>
 </div>
@@ -143,8 +161,79 @@ const COLORS=["#ff4e70","#36caff","#ffe34d","#59e58b"];
 const BALL_MARKS=["♥","◆","★","▲"];
 const PLAY_TIME=60000,SKILL_COOLDOWN=3000;
 let balls=[],particles=[],rings=[],score=0,skill=0,diamonds=0,diamondEffects=[];
-let highScore=0,lastScore=0;
-try{highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0;lastScore=Number(localStorage.getItem("panicPuzzleLastScore")||0)||0;diamonds=Number(localStorage.getItem("panicPuzzleDiamonds")||0)||0}catch(e){highScore=0;lastScore=0;diamonds=0}
+let highScore=0,lastScore=0,scoreRecorded=false;
+let scoreRanking=[];
+const SUPABASE_URL="https://tatwqkmdwjludbbpgfue.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_6jeMQ9z0y0gOK2H5So3W7g_kgNrJP2q";
+let playerId="";
+try{
+ highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0;
+ lastScore=Number(localStorage.getItem("panicPuzzleLastScore")||0)||0;
+ diamonds=Number(localStorage.getItem("panicPuzzleDiamonds")||0)||0;
+ playerId=localStorage.getItem("panicPuzzleOnlinePlayerId")||"";
+ if(!playerId){playerId=(crypto.randomUUID?crypto.randomUUID():"p"+Date.now().toString(36)+Math.random().toString(36).slice(2));localStorage.setItem("panicPuzzleOnlinePlayerId",playerId)}
+}catch(e){highScore=0;lastScore=0;diamonds=0;playerId="p"+Date.now().toString(36)+Math.random().toString(36).slice(2)}
+let playerName="player";
+try{playerName=localStorage.getItem("panicPuzzlePlayerName")||"player";}catch(e){}
+function normalizePlayerName(value){
+ const cleaned=String(value||"").replace(/[<>\\]/g,"").trim().slice(0,16);
+ return cleaned||"player";
+}
+function setupPlayerNameInput(){
+ const input=document.getElementById("playerNameInput");
+ const status=document.getElementById("playerNameStatus");
+ if(!input)return;
+ input.value=playerName;
+ const save=()=>{
+  playerName=normalizePlayerName(input.value);
+  input.value=playerName;
+  try{localStorage.setItem("panicPuzzlePlayerName",playerName);}catch(e){}
+  if(status)status.textContent="ランキング表示名：「"+playerName+"」";
+ };
+ input.addEventListener("change",save);
+ input.addEventListener("blur",save);
+ input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();save();input.blur();}});
+}
+function renderRanking(message){
+ const list=scoreRanking.slice(0,5);
+ for(const id of ["rankingList","gameOverRankingList"]){
+  const el=document.getElementById(id);if(!el)continue;
+  el.replaceChildren();
+  if(!list.length){el.className="ranking-empty";el.textContent=message||"まだ記録がありません";continue;}
+  el.className="";
+  list.forEach((v,i)=>{
+   const row=document.createElement("div");row.className="ranking-row";
+   const left=document.createElement("span");
+   const rank=document.createElement("span");rank.className="ranking-rank";rank.textContent=i===0?"🥇":i===1?"🥈":i===2?"🥉":(i+1)+"位";
+   left.append(rank,document.createTextNode(" "+(v.player_name||"PLAYER")));
+   const right=document.createElement("strong");right.textContent=Number(v.best_score||0).toLocaleString("ja-JP");
+   row.append(left,right);el.append(row);
+  });
+ }
+}
+async function loadOnlineRanking(){
+ renderRanking("オンラインランキング読み込み中...");
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/panic_puzzle_scores?select=player_name,best_score&order=best_score.desc,updated_at.asc&limit=5",{
+   headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,"Accept":"application/json"}
+  });
+  if(!response.ok){const detail=await response.text().catch(()=>"");throw new Error("HTTP "+response.status+(detail?" / "+detail.slice(0,180):""));}
+  const data=await response.json();scoreRanking=Array.isArray(data)?data:[];renderRanking();
+ }catch(error){console.error("Supabase ranking load error:",error);renderRanking("接続エラー: "+(error.message||"通信を確認してね"));}
+}
+async function recordScore(){
+ if(scoreRecorded)return;scoreRecorded=true;
+ if(score<=0){loadOnlineRanking();return;}
+ try{
+  const response=await fetch(SUPABASE_URL+"/rest/v1/rpc/submit_panic_puzzle_score",{
+   method:"POST",
+   headers:{"apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":"Bearer "+SUPABASE_PUBLISHABLE_KEY,"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify({p_player_id:playerId,p_player_name:playerName,p_score:Math.floor(score)})
+  });
+  if(!response.ok){const detail=await response.text().catch(()=>"");throw new Error("HTTP "+response.status+(detail?" / "+detail.slice(0,180):""));}
+  await loadOnlineRanking();
+ }catch(error){console.error("Supabase score submit error:",error);renderRanking("送信エラー: "+(error.message||"通信を確認してね"));}
+}
 let timeRemaining=PLAY_TIME,gameOver=true,lastFrameTime=0;
 // スキル演出中はゲームタイマーとミッション期限を一時停止
 let skillPauseStarted=0;
@@ -155,7 +244,7 @@ const SKILL_DETAILS={
  random:{name:"🎲 ランダム",detail:"スキルゲージが満タンになるたび、7種類のスキルからランダムで1つ発動します。"},
  0:{name:"💥 メガブラスト",detail:"画面を好きな場所で7回タップ！タップした場所の近くにあるボールを爆発でまとめて消します。"},
  1:{name:"⚔️ ソードストライク",detail:"大きな剣が画面をまっすぐ横切って飛びます！剣が通過したライン上のボールを消去します。"},
- 2:{name:"⚡ サンダーストーム",detail:"雷が最大45個のボールに落ちて、一気に消します。"},
+ 2:{name:"⚡ サンダーストーム",detail:"雷が最大18個のボールに落ちて、一気に消します。"},
  3:{name:"🌈 レインボーウェーブ",detail:"画面上のボールをすべて消去する強力な全体攻撃です。"},
  4:{name:"🌀 ブラックホール",detail:"ボールを画面中央へ吸い寄せ、最後にまとめて消去します。"},
  5:{name:"🎨 ツーカラー",detail:"ボールの色を2色だけに変更！12秒間、同じ色をつなげやすくなります。"},
@@ -237,11 +326,12 @@ function playClearSound(amount){
  }catch(error){}
 }
 
-// ボールを同じ色でつなげたときの控えめな接続音
+// ボールをつなげたときに、少し存在感のある明るい接続音
 function playChainSound(chainLength){
  if(!soundEnabled)return;
- const pitch=Math.min(980,560+Math.max(0,chainLength-2)*45);
- playTone(pitch,.075,"sine",.018,0,pitch*1.18);
+ const pitch=Math.min(1120,560+Math.max(0,chainLength-2)*55);
+ playTone(pitch,.095,"triangle",.046,0,pitch*1.22);
+ playTone(Math.min(1600,pitch*1.5),.065,"sine",.018,.018,pitch*1.7);
 }
 
 function playGemGetSound(){
@@ -349,9 +439,17 @@ function physics(dt){
 function drawBall(b){
  const r=b.r,g=ctx.createRadialGradient(b.x-r*.35,b.y-r*.4,r*.08,b.x,b.y,r*1.15);
  g.addColorStop(0,"#e8f1ff");g.addColorStop(.16,b.color);g.addColorStop(.72,b.color);g.addColorStop(1,"rgba(0,0,0,.48)");
- ctx.save();ctx.shadowColor=b.color;ctx.shadowBlur=2;
+ const linked=selected.includes(b);
+ ctx.save();
+ if(linked){
+  const pulse=.5+.5*Math.sin(Date.now()*.012);
+  ctx.globalAlpha=.72+pulse*.28;ctx.shadowColor="#9df5ff";ctx.shadowBlur=18+pulse*13;
+  ctx.beginPath();ctx.arc(b.x,b.y,r+5+pulse*2,0,Math.PI*2);ctx.strokeStyle="#eaffff";ctx.lineWidth=2.5;ctx.stroke();
+  ctx.globalAlpha=1;
+ } else {ctx.shadowColor=b.color;ctx.shadowBlur=2;}
  ctx.beginPath();ctx.arc(b.x,b.y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
- ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(b.x-r*.28,b.y-r*.42,r*.36,r*.19,-.45,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.35)";ctx.fill();
+ if(linked){ctx.shadowColor="#ffffff";ctx.shadowBlur=13;ctx.strokeStyle="rgba(255,255,255,.9)";ctx.lineWidth=1.5;ctx.stroke();}
+ ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(b.x-r*.28,b.y-r*.42,r*.36,r*.19,-.45,0,Math.PI*2);ctx.fillStyle="rgba(255,255,255,.42)";ctx.fill();
  ctx.restore();
 }
 function drawSelection(){
@@ -708,6 +806,7 @@ function updateMissionOnClear(list){
 
 function endGame(){
  if(gameOver)return;
+ recordScore();
  playGameOverSound();
  gameOver=true;timeRemaining=0;selected=[];dragging=false;
  clearTimeout(missionTimeout);
@@ -722,12 +821,18 @@ function endGame(){
  try{localStorage.setItem("panicPuzzleLastScore",String(lastScore))}catch(e){}
  document.getElementById("finalScore").textContent=score.toLocaleString("ja-JP");
  document.getElementById("finalHighScore").textContent=highScore.toLocaleString("ja-JP");
- document.getElementById("gameOverScreen").style.display="flex";
+ // ゲーム終了後はGAME OVER画面を挟まず、タイトルの「プレイ」画面へ戻す
+ document.getElementById("gameOverScreen").style.display="none";
+ document.getElementById("startScreen").style.display="flex";
+ document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
+ document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
+ document.getElementById("startScreen").style.display="flex";
+ loadOnlineRanking();
  updateInfo();
 }
 function returnToTitle(){
- if(gameOver)return;
- if(!window.confirm("タイトル画面に戻りますか？\n現在のプレイは終了します。"))return;
+ // プレイ中・終了直後のどちらからでもタイトルへ戻れるようにする
+ if(!gameOver && score>0)recordScore();
 
  // 現在のスコアを保存して、プレイ中の処理を停止
  if(score>highScore){
@@ -747,6 +852,7 @@ function returnToTitle(){
  document.getElementById("gameOverScreen").style.display="none";
  document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
  document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
+ loadOnlineRanking();
  document.getElementById("startScreen").style.display="flex";
  updateInfo();
 }
@@ -755,7 +861,7 @@ function restartGame(){
  // 効果音が使えない環境でも、ゲーム開始処理は必ず続行する
  try{getAudioContext();playStartSound();}catch(error){}
  clearTimeout(missionTimeout);
- particles=[];rings=[];thunderBolts=[];diamondEffects=[];skillBursts=[];blackHole=null;score=0;skill=0;timeRemaining=PLAY_TIME;gameOver=false;skillPauseStarted=0;
+ particles=[];rings=[];thunderBolts=[];diamondEffects=[];skillBursts=[];blackHole=null;score=0;scoreRecorded=false;skill=0;timeRemaining=PLAY_TIME;gameOver=false;skillPauseStarted=0;
  skillCooldown=0;chainMode=false;chainModeEnd=0;effectEnd=0;effectName="";megaBlastTaps=0;twoColorMode=false;twoColorPalette=[];blastClearMode=false;
  clearStreak=0;lastClearAt=0;previousMissionId=null;
  document.getElementById("gameOverScreen").style.display="none";
@@ -796,7 +902,7 @@ function clearBalls(list){
   document.getElementById("message").textContent="💎 DIAMOND GET! ＋"+earnedDiamonds+"個";
   playGemGetSound();
  }
- addScore(amount*(amount+2)*25);
+ addScore(amount*(amount+2)*40);
  if(Date.now()-lastClearAt<=3000)clearStreak++;else clearStreak=1;
  lastClearAt=Date.now();
  updateMissionOnClear(unique);
@@ -937,8 +1043,8 @@ function useSkill(){
   shake=15;
   setEffect("⚔️ SWORD STRIKE!! 蒼き大剣が高速連続斬撃！",1500);
  }else if(type===2){
-  // サンダーストーム：最大45個へ雷を落とす
-  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,45);
+  // サンダーストーム：雷の本数を抑えて最大18個へ落とす
+  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,18);
   for(const b of targets){
    const points=[{x:b.x+(Math.random()-.5)*45,y:0}];
    let x=points[0].x;
@@ -947,7 +1053,7 @@ function useSkill(){
   }
   for(const b of targets)addSkillBurst(b.x,b.y,"#83eaff",34);
   clearBalls(targets);shake=16;
-  setEffect("⚡ THUNDER STORM!! 最大45個消去！",1800);
+  setEffect("⚡ THUNDER STORM!! 最大18個消去！",1800);
  }else if(type===3){
   // レインボーウェーブ：画面全体のボールを一掃
   const targets=[...balls];
@@ -1039,6 +1145,8 @@ function loop(time){
 
 document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
 document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
+setupPlayerNameInput();
+loadOnlineRanking();
 updateInfo();
 requestAnimationFrame(loop);
 

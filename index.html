@@ -97,9 +97,116 @@ button:disabled{opacity:.4}
 #message{min-height:24px;margin-top:8px;color:#aeeaff;font-size:13px}
 .note{color:#a9bad5;font-size:11px;margin-top:8px}
 #message{font-weight:700;text-shadow:0 0 8px rgba(100,220,255,.35)}
+
+/* PARTY STYLE REFRESH: 明るくシンプルなパーティーゲーム風 */
+body{background:radial-gradient(ellipse at 12% 8%,rgba(255,190,218,.65),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(180,211,255,.65),transparent 36%),radial-gradient(ellipse at 55% 100%,rgba(220,198,255,.55),transparent 42%),linear-gradient(145deg,#fff9fc 0%,#f2f8ff 52%,#fff8f0 100%);color:#3e4664;padding:18px 8px 28px}
+body:before,body:after{filter:none;border:0;width:190px;height:190px;opacity:.32;box-shadow:none;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 70%)}
+body:before{left:-105px;top:14%}body:after{right:-105px;bottom:8%}
+.game{max-width:390px}
+h1{color:#59618f;text-shadow:0 2px 0 #fff,0 5px 14px rgba(152,139,220,.22);letter-spacing:2px}
+#soundToggle,#backToTitleButton{background:rgba(255,255,255,.82);border:1px solid #e5dff6;color:#687096;box-shadow:0 3px 10px rgba(105,112,160,.08)}
+.info div{background:rgba(255,255,255,.88);border:1px solid #e9e4f5;border-radius:14px;color:#747b9b;box-shadow:0 4px 12px rgba(116,126,170,.08)}
+.info strong{color:#535d8c}
+#game{background:#f8f7ff;border:5px solid #fff;border-radius:22px;box-shadow:0 0 0 1px #e8e1f5,0 9px 24px rgba(119,126,177,.18),inset 0 0 0 1px rgba(255,255,255,.9)}
+.mission{border:1px solid #f1d9e8;border-radius:16px;background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(255,247,251,.96));color:#626b8e;box-shadow:0 5px 15px rgba(140,117,159,.09)}
+.mission-top{color:#8a79aa}#missionStars{color:#f1b94c}#missionReward{color:#6eb9ad}#missionTimer{color:#dc9b65}
+.skill-area{color:#666f92}.skill-bar{background:#e8e9f5;border:1px solid #d9dced;box-shadow:inset 0 2px 4px rgba(91,100,145,.08)}
+#skillFill{background:linear-gradient(90deg,#78d9d0,#a99af5,#f3a8c9);box-shadow:0 0 9px rgba(178,154,239,.35)}
+button{border-radius:14px;background:linear-gradient(135deg,#8edbd4,#a9a0f5);color:#fff;box-shadow:0 5px 0 rgba(112,130,190,.18),0 7px 16px rgba(133,133,195,.14);text-shadow:0 1px 2px rgba(73,83,135,.15)}
+#skillButton{background:linear-gradient(135deg,#f6a9ca,#b5a4f7)}
+#message{color:#777da1;text-shadow:none}.note{color:#9b9fba}
+.start-overlay{background:radial-gradient(ellipse at 18% 15%,rgba(255,218,234,.98),transparent 42%),radial-gradient(ellipse at 86% 20%,rgba(207,226,255,.98),transparent 43%),linear-gradient(145deg,#fffafd,#f2f7ff 60%,#fff8f0);}
+.start-title{color:#6972a4;text-shadow:0 2px 0 white,0 7px 18px rgba(148,137,210,.2)}
+.sound-settings{background:rgba(255,255,255,.76);border:1px solid #eee4f3;box-shadow:0 5px 15px rgba(125,121,166,.08)}
+.start-high-label{color:#a18bba}#startHighScore{color:#e7a94d;text-shadow:0 2px 0 white,0 5px 14px rgba(225,174,90,.22)}
+.start-previous-label{color:#9298b5}#previousScore{color:#68739b}
+.ranking-panel{background:rgba(255,255,255,.86);border:1px solid #eee2cf;box-shadow:0 5px 15px rgba(125,121,166,.08)}
+.ranking-title{color:#b58a4c}.ranking-row{color:#68708f;border-color:#f0edf5}.ranking-rank{color:#d49a43}.ranking-empty{color:#9a9db5}
+.skill-select-label,.player-name-wrap label{color:#777da2}
+#skillSelect,#playerNameInput{background:#fff;border:1px solid #e3dff0;color:#626b91;box-shadow:0 3px 10px rgba(125,121,166,.07)}
+#skillSelect option{background:#fff;color:#626b91}
+.skill-description{background:rgba(255,255,255,.88);border:1px solid #e9e3f2;color:#707899;box-shadow:none}
+.skill-description strong{color:#8b80c4}#playerNameStatus{color:#999db6}
+#playButton,#restartButton{background:linear-gradient(135deg,#ffd77e,#ffb9a8);border:1px solid #fff;color:#6d5b70;box-shadow:0 5px 0 rgba(225,165,142,.2),0 8px 18px rgba(224,167,152,.2);text-shadow:none}
+.gacha-panel.open{background:radial-gradient(ellipse at 18% 15%,#ffe5f0,transparent 42%),radial-gradient(ellipse at 86% 20%,#e2edff,transparent 43%),linear-gradient(145deg,#fffafd,#f2f7ff 60%,#fff8f0)}
+.gacha-title{color:#8d79b8;text-shadow:none}.gacha-sub,.gacha-note{color:#9298b5}.gacha-gems{color:#59aaa6}
+.gacha-result{background:rgba(255,255,255,.82);color:#9d7c45;border:1px solid #f2e7d3}
+.gacha-level{background:rgba(255,255,255,.84);border:1px solid #e9e2f2;color:#737b9b}.gacha-level strong{color:#8b80c4}
+#gachaSingle{background:linear-gradient(135deg,#8ccfdc,#9e9df0)}#gachaTen{background:linear-gradient(135deg,#ffc96e,#f0a6bd)}
+#gachaClose{background:rgba(255,255,255,.8);border:1px solid #e6dfef;color:#737b9b}
+.game-over-overlay{background:rgba(255,250,253,.97);border:1px solid #e8dff1;box-shadow:0 10px 35px rgba(125,121,166,.16)}
+.game-over-title{color:#7e80b0;text-shadow:none}.game-over-label{color:#9a9db8}#finalHighScore{color:#6db8b1;text-shadow:none}#finalScore{color:#e5ad4e;text-shadow:0 2px 0 #fff,0 5px 15px rgba(225,174,90,.2)}
+
+.daily-mission-card{width:min(290px,88vw);margin:0 auto 14px;padding:12px 14px;border:1px solid #eadff4;border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.98),rgba(255,246,251,.98));color:#626b8e;text-align:left;box-shadow:0 6px 18px rgba(140,117,159,.12)}
+.daily-mission-heading{display:flex;justify-content:space-between;align-items:center;color:#9b83bd;font-size:11px;font-weight:900;letter-spacing:1px}
+#dailyMissionDate{font-size:10px;color:#a6a0bd;letter-spacing:0}
+.daily-mission-text{font-size:14px;font-weight:900;color:#59618f;margin:8px 0 10px;min-height:21px}
+.daily-progress-track{height:10px;border-radius:20px;background:#eeeaf6;overflow:hidden;border:1px solid #e4deef}
+#dailyProgressFill{height:100%;width:0;background:linear-gradient(90deg,#83d9d0,#a99af5,#f3a8c9);border-radius:20px;transition:width .25s}
+.daily-mission-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:7px;font-size:11px;color:#9298b5}
+#dailyRewardText{color:#d6a34d;font-size:12px}
+.daily-mission-status{font-size:10px;color:#75aaa3;margin-top:7px;min-height:14px}
+@media(max-width:380px){body{padding-top:10px}.info div{padding:7px 2px}.info strong{font-size:17px}}
+
+
+/* コンパクトなサイドメニュー型ホーム */
+body{padding:0;align-items:stretch;background:radial-gradient(circle at 15% 8%,#ffe2ef 0,transparent 34%),radial-gradient(circle at 88% 90%,#dceaff 0,transparent 38%),linear-gradient(145deg,#fffafd,#f2f6ff 58%,#fff8ef)}
+.game{max-width:430px}
+.start-overlay{padding:12px;align-items:stretch;justify-content:center;background:transparent;overflow:hidden}
+.app-shell{width:min(100%,520px);height:min(820px,calc(100dvh - 24px));min-height:420px;display:flex;gap:10px;margin:auto;padding:10px;border:1px solid rgba(255,255,255,.9);border-radius:25px;background:rgba(255,255,255,.72);box-shadow:0 16px 45px rgba(137,139,190,.18);backdrop-filter:blur(14px)}
+.side-nav{width:66px;flex:0 0 66px;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:9px 5px;border-radius:19px;background:linear-gradient(180deg,#e8e8ff,#fceaf3);box-shadow:inset 0 1px 0 white}
+.nav-button{margin:0;padding:10px 2px;min-height:57px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid transparent;border-radius:14px;background:transparent;color:#8585a9;box-shadow:none;text-shadow:none}
+.nav-button span{font-size:21px;line-height:1}.nav-button small{font-size:9px;font-weight:800;white-space:nowrap}
+.nav-button.active{background:linear-gradient(135deg,#fff,#fff1f7);color:#8a79bd;border-color:#eee1f5;box-shadow:0 4px 12px rgba(156,139,198,.16)}
+.app-main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden;padding:4px 5px 5px}
+.app-topbar{height:39px;flex:0 0 39px;display:flex;justify-content:space-between;align-items:center;padding:0 8px 8px;border-bottom:1px solid #eee9f5;color:#777da5}
+.app-logo{font-size:13px;font-weight:1000;letter-spacing:1.5px}.app-gems{padding:5px 10px;border-radius:18px;background:#fff4d9;color:#bd9145;font-size:12px;font-weight:900}
+.app-page{display:none;flex:1;min-height:0;overflow-y:auto;padding:13px 7px 10px;animation:pageIn .18s ease-out}.app-page.active{display:block}
+@keyframes pageIn{from{opacity:.55;transform:translateX(5px)}to{opacity:1;transform:translateX(0)}}
+.start-title{font-size:20px;letter-spacing:1px;color:#8180b5;margin:3px 0 13px;text-shadow:none}
+.home-score-card{padding:12px 10px 8px;margin:0 auto 12px;width:100%;border:1px solid #eee5f2;border-radius:18px;background:linear-gradient(135deg,#fff,#fff8fb);box-shadow:0 5px 15px rgba(145,132,180,.08)}
+#startHighScore{font-size:clamp(34px,9vw,50px);margin-bottom:8px}.start-previous-label{margin-top:0}#previousScore{font-size:20px;margin-bottom:0}
+.daily-mission-card{width:100%;margin:0 auto 12px;padding:11px 12px}.home-skill-summary{padding:9px;margin:8px 0 10px;border-radius:13px;background:#f2f0fc;color:#8980b3;font-size:11px;font-weight:800}
+.main-play-button{width:100%;margin:4px 0 0;padding:14px;border:1px solid white;background:linear-gradient(135deg,#ffd77e,#ffb7c7);color:#765e78;font-size:17px;box-shadow:0 5px 0 rgba(225,165,142,.2),0 8px 18px rgba(224,167,152,.18)}
+.page-heading{text-align:center;font-size:20px;font-weight:1000;color:#817cb4;margin:7px 0 5px}.page-caption{text-align:center;font-size:11px;color:#a09bb8;margin:0 0 18px}
+#page-ranking .ranking-panel{width:100%;margin:0 auto 12px;padding:14px;border-radius:17px;background:#fff;border-color:#eee5f2;box-shadow:0 6px 16px rgba(145,132,180,.08)}
+#page-ranking .ranking-title{font-size:14px;margin-bottom:12px}.ranking-row{padding:10px 3px;font-size:13px}.page-action{display:block;width:100%;background:linear-gradient(135deg,#a9a0f5,#8edbd4);font-size:12px}
+.plaza-feature{padding:22px 14px;text-align:center;border:1px solid #eee4f3;border-radius:18px;background:linear-gradient(145deg,#fff,#fff2f7);box-shadow:0 6px 16px rgba(145,132,180,.08)}.plaza-icon{font-size:42px;margin-bottom:10px}.plaza-feature strong{display:block;color:#807bb2;font-size:14px}.plaza-feature p{font-size:11px;color:#9a9bb7;line-height:1.6}.plaza-mini-card{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px;padding:13px;border-radius:14px;background:#fff;border:1px solid #eee7f3;color:#8b83b0;font-size:11px}.plaza-mini-card strong{color:#73aaa4;text-align:right}
+.settings-card{padding:13px;margin:0 0 11px;border:1px solid #eee5f2;border-radius:16px;background:#fff;box-shadow:0 4px 13px rgba(145,132,180,.06)}.settings-label{font-size:12px;font-weight:900;color:#8580ad;margin-bottom:5px}
+.settings-card #soundToggle{display:block;margin:8px auto 0;background:linear-gradient(135deg,#a9a0f5,#8edbd4);color:white;border:0}
+.ball-palette-preview{display:flex;justify-content:center;gap:12px;padding:10px 0 2px}.ball-palette-preview i{display:block;width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 2px 5px rgba(50,50,80,.18),inset -3px -4px 5px rgba(0,0,0,.18)}
+
+.settings-card.player-name-wrap,.settings-card.skill-select-wrap{width:100%;margin:0 0 11px;text-align:left}.settings-card .skill-select-label,.settings-card.player-name-wrap label{text-align:left}.settings-card .skill-description{min-height:0}
+#page-gacha .gacha-panel{display:block;width:100%;max-height:none;overflow:visible;margin:0;padding:12px;border:1px solid #eee3f3;border-radius:17px;background:linear-gradient(145deg,#fff,#fff6fa);box-shadow:0 6px 17px rgba(145,132,180,.08);text-align:center}
+#page-gacha .gacha-title{font-size:17px;color:#8d79b8}#page-gacha .gacha-sub{font-size:10px;color:#9298b5}#page-gacha .gacha-levels{max-height:190px;overflow-y:auto}
+#page-gacha .gacha-result{max-height:95px;overflow:auto}
+@media(max-width:380px){.app-shell{gap:6px;padding:7px;border-radius:19px}.side-nav{width:57px;flex-basis:57px;gap:5px;padding:7px 4px}.nav-button{min-height:53px}.nav-button span{font-size:19px}.nav-button small{font-size:8px}.app-page{padding-left:5px;padding-right:5px}.start-title{font-size:17px}}
+
+
+/* 背景テーマ設定：初期値は従来のネオン */
+#backgroundThemeSelect{display:block;width:100%;padding:11px 12px;border:1px solid #ded9ed;border-radius:11px;background:#fff;color:#626b91;font-size:14px;font-weight:800;outline:none}
+.settings-hint{margin-top:7px;color:#9a9bb7;font-size:10px;text-align:center}
+body[data-bg-theme="neon"]{background:radial-gradient(ellipse at 50% -12%,rgba(48,155,255,.34),transparent 48%),radial-gradient(circle at 8% 32%,rgba(0,225,255,.13),transparent 26%),radial-gradient(circle at 94% 72%,rgba(154,70,255,.16),transparent 30%),linear-gradient(145deg,#080f25 0%,#101a35 48%,#090d20 100%);color:white}
+body[data-bg-theme="neon"]:before{filter:blur(2px);border:1px solid rgba(68,190,255,.16);width:360px;height:360px;left:-230px;top:22%;opacity:1;background:transparent;box-shadow:0 0 0 24px rgba(68,190,255,.025),0 0 0 54px rgba(68,190,255,.02),0 0 70px rgba(32,157,255,.12)}
+body[data-bg-theme="neon"]:after{filter:blur(2px);border:1px solid rgba(178,103,255,.18);width:300px;height:300px;right:-210px;bottom:8%;opacity:1;background:transparent;box-shadow:0 0 0 25px rgba(178,103,255,.025),0 0 0 55px rgba(178,103,255,.02),0 0 70px rgba(132,75,255,.12)}
+body[data-bg-theme="party"]{background:radial-gradient(ellipse at 12% 8%,rgba(255,190,218,.65),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(180,211,255,.65),transparent 36%),radial-gradient(ellipse at 55% 100%,rgba(220,198,255,.55),transparent 42%),linear-gradient(145deg,#fff9fc 0%,#f2f8ff 52%,#fff8f0 100%);color:#3e4664}
+body[data-bg-theme="ocean"]{background:radial-gradient(ellipse at 15% 12%,rgba(54,220,220,.34),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(35,125,220,.34),transparent 42%),linear-gradient(145deg,#061d35,#0c526b 52%,#07172e);color:#fff}
+body[data-bg-theme="sunset"]{background:radial-gradient(ellipse at 15% 12%,rgba(255,190,125,.42),transparent 38%),radial-gradient(ellipse at 88% 82%,rgba(231,105,160,.32),transparent 42%),linear-gradient(145deg,#321b43,#793d69 52%,#201b3d);color:#fff}
+body[data-bg-theme="neon"] .app-shell{background:rgba(12,22,47,.78);border-color:rgba(105,190,255,.24);box-shadow:0 16px 45px rgba(0,0,0,.3),0 0 28px rgba(55,160,255,.09)}
+body[data-bg-theme="neon"] .side-nav{background:linear-gradient(180deg,#182b4d,#211b43);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+body[data-bg-theme="neon"] .nav-button{color:#a9c7e8}
+body[data-bg-theme="neon"] .nav-button.active{background:linear-gradient(135deg,#254b77,#45316d);color:#fff;border-color:rgba(111,202,255,.35);box-shadow:0 4px 14px rgba(44,156,255,.2)}
+body[data-bg-theme="neon"] .app-topbar{color:#d8edff;border-color:rgba(135,194,255,.18)}
+body[data-bg-theme="neon"] .app-gems{background:rgba(255,215,100,.14);color:#ffe28a;border:1px solid rgba(255,215,100,.2)}
+body[data-bg-theme="ocean"] .app-shell,body[data-bg-theme="sunset"] .app-shell{background:rgba(12,25,48,.76);border-color:rgba(255,255,255,.2)}
+body[data-bg-theme="ocean"] .side-nav,body[data-bg-theme="sunset"] .side-nav{background:rgba(255,255,255,.13)}
+body[data-bg-theme="ocean"] .nav-button,body[data-bg-theme="sunset"] .nav-button{color:#fff}
+body[data-bg-theme="ocean"] .nav-button.active,body[data-bg-theme="sunset"] .nav-button.active{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.3)}
+body[data-bg-theme="ocean"] .app-topbar,body[data-bg-theme="sunset"] .app-topbar{color:#fff;border-color:rgba(255,255,255,.2)}
+
 </style>
 </head>
-<body>
+<body data-bg-theme="neon">
 <div class="game">
 <h1>⚡ PANIC PUZZLE ⚡</h1>
 <button id="backToTitleButton" type="button">↩ タイトルへ戻る</button>
@@ -128,50 +235,63 @@ button:disabled{opacity:.4}
 <div id="message">同じ色のボールを3個以上つなげよう！</div>
 <div class="note">ボールをドラッグしてつなげてね</div>
 <div id="startScreen" class="start-overlay" aria-label="スタート画面">
- <div class="start-content">
-  <div class="start-title">⚡ PANIC PUZZLE ⚡</div>
-  <div class="sound-settings">
-   <button id="soundToggle" type="button" aria-pressed="true">🔊 音 ON</button>
-  </div>
-  <div class="start-high-label">HIGH SCORE</div>
-  <div id="startHighScore">0</div>
-  <div class="start-previous-label">前回のスコア</div>
-  <div id="previousScore">0</div>
-  <div class="ranking-panel"><div class="ranking-title">🏆 TOP 5 RANKING</div><div id="rankingList" class="ranking-empty">まだ記録がありません</div></div>
-  <div class="player-name-wrap">
-   <label for="playerNameInput">🏷️ ランキングに表示する名前</label>
-   <input id="playerNameInput" type="text" maxlength="16" value="player" autocomplete="nickname" placeholder="player">
-   <div id="playerNameStatus">最初の名前は「player」です（16文字まで）</div>
-  </div>
-  <div class="skill-select-wrap">
-   <label class="skill-select-label" for="skillSelect">✨ 使用するスキルを選択</label>
-   <select id="skillSelect">
-    <option value="random">🎲 ランダム</option>
-    <option value="0">💥 メガブラスト</option>
-    <option value="1">⚔️ ソードストライク</option>
-    <option value="2">⚡ サンダーストーム</option>
-    <option value="3">🌈 レインボーウェーブ</option>
-    <option value="4">🌀 ブラックホール</option>
-    <option value="5">🎨 ツーカラー</option>
-    <option value="6">💥 爆風連鎖</option>
-   </select>
-   <div id="skillDescription" class="skill-description" aria-live="polite"></div>
-  </div>
-  <button id="playButton" type="button">プレイ</button>
-  <button id="gachaOpenButton" type="button">🎰 スキルガチャ・強化</button>
-  <div id="gachaPanel" class="gacha-panel" aria-label="スキルガチャ">
-   <div class="gacha-title">✨ SKILL GACHA ✨</div>
-   <div class="gacha-sub">1回300ジェム／10連3,000ジェム。引いたスキルが1レベル上昇！</div>
-   <div class="gacha-gems">所持ジェム：<span id="gachaGemCount">0</span> 💎</div>
-   <div class="gacha-actions">
-    <button id="gachaSingle" type="button">1回ガチャ<br>300 💎</button>
-    <button id="gachaTen" type="button">10連ガチャ<br>3,000 💎</button>
-   </div>
-   <div id="gachaResult" class="gacha-result">ガチャ結果がここに表示されます</div>
-   <div class="gacha-levels" id="gachaLevels"></div>
-   <div class="gacha-note">7種類のスキルが均等な確率で選ばれます。レベル10のスキルが出た場合は20ジェムに変換されます。ジェムはゲーム内で獲得できます。</div>
-   <button id="gachaClose" type="button">タイトルに戻る</button>
-  </div>
+ <div class="app-shell">
+  <aside class="side-nav" aria-label="メインメニュー">
+   <button class="nav-button active" data-page="home"><span>🏠</span><small>ホーム</small></button>
+   <button class="nav-button" data-page="ranking"><span>🏆</span><small>ランキング</small></button>
+   <button class="nav-button" data-page="plaza"><span>🎉</span><small>広場</small></button>
+   <button class="nav-button" data-page="settings"><span>⚙️</span><small>設定</small></button>
+   <button class="nav-button" data-page="gacha"><span>🎰</span><small>ガチャ</small></button>
+  </aside>
+  <main class="app-main">
+   <div class="app-topbar"><div class="app-logo">PANIC PUZZLE</div><div class="app-gems">💎 <span id="appGemCount">0</span></div></div>
+   <section class="app-page active" id="page-home">
+    <div class="start-title">🎈 PANIC PUZZLE 🎈</div>
+    <div class="home-score-card"><div class="start-high-label">HIGH SCORE</div><div id="startHighScore">0</div><div class="start-previous-label">前回のスコア</div><div id="previousScore">0</div></div>
+    <div class="daily-mission-card" aria-live="polite">
+     <div class="daily-mission-heading"><span>🌟 DAILY CHALLENGE</span><span id="dailyMissionDate"></span></div>
+     <div id="dailyMissionText" class="daily-mission-text">今日のミッションを準備中...</div>
+     <div class="daily-progress-track"><div id="dailyProgressFill"></div></div>
+     <div class="daily-mission-bottom"><span id="dailyProgressText">0 / 0</span><strong id="dailyRewardText">報酬 💎</strong></div>
+     <div id="dailyMissionStatus" class="daily-mission-status">プレイしてジェムをゲットしよう！</div>
+    </div>
+    <div class="home-skill-summary" id="homeSkillSummary">✨ スキルを選んでプレイしよう</div>
+    <button id="playButton" type="button" class="main-play-button">▶ プレイ</button>
+   </section>
+   <section class="app-page" id="page-ranking">
+    <div class="page-heading">🏆 ランキング</div>
+    <p class="page-caption">みんなのハイスコアに挑戦しよう！</p>
+    <div class="ranking-panel"><div class="ranking-title">🏆 ONLINE TOP 5</div><div id="rankingList" class="ranking-empty">ランキング読み込み中...</div></div>
+    <button class="page-action" id="rankingRefreshButton" type="button">↻ ランキング更新</button>
+   </section>
+   <section class="app-page" id="page-plaza">
+    <div class="page-heading">🎉 パニック広場</div>
+    <p class="page-caption">プレイヤーの記録や今日のチャレンジをチェック！</p>
+    <div class="plaza-feature"><div class="plaza-icon">🎊</div><strong>今日もパズルで盛り上がろう！</strong><p>デイリーミッションに挑戦してジェムを集めよう。</p></div>
+    <div class="plaza-mini-card"><span>🌟 今日のミッション</span><strong id="plazaMissionCopy">ホームで今日のミッションを確認しよう</strong></div>
+    <div class="plaza-mini-card"><span>💎 所持ジェム</span><strong id="plazaGemCopy">0</strong></div>
+   </section>
+   <section class="app-page" id="page-settings">
+    <div class="page-heading">⚙️ 設定</div>
+    <div class="settings-card"><div class="settings-label">🎨 背景テーマ</div><select id="backgroundThemeSelect" aria-label="背景テーマ"><option value="neon">🌌 ネオン（デフォルト）</option><option value="party">🎉 パーティー</option><option value="ocean">🌊 オーシャン</option><option value="sunset">🌇 サンセット</option></select><div class="settings-hint">好きな背景にいつでも変更できます</div></div>
+    <div class="settings-card"><div class="settings-label">🟣 ボールの見た目・カラー</div><select id="ballPaletteSelect" aria-label="ボールのカラー"><option value="classic">💎 ネオンミックス（デフォルト）</option><option value="candy">🍬 キャンディ</option><option value="pastel">🌸 パステル</option><option value="ocean">🌊 マリン</option><option value="sunset">🌇 サンセット</option><option value="mono">⚫ モノクロ</option></select><div id="ballPalettePreview" class="ball-palette-preview" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="settings-hint">選ぶと盤面のボールにすぐ反映され、自動保存されます</div></div>
+    <div class="settings-card"><div class="settings-label">🔊 サウンド</div><button id="soundToggle" type="button" aria-pressed="true">🔊 音 ON</button></div>
+    <div class="settings-card player-name-wrap"><label for="playerNameInput">🏷️ ランキングに表示する名前</label><input id="playerNameInput" type="text" maxlength="16" value="player" autocomplete="nickname" placeholder="player"><div id="playerNameStatus">最初の名前は「player」です（16文字まで）</div></div>
+    <div class="settings-card skill-select-wrap"><label class="skill-select-label" for="skillSelect">✨ 使用するスキルを選択</label><select id="skillSelect"><option value="random">🎲 ランダム</option><option value="0">💥 メガブラスト</option><option value="1">⚔️ ソードストライク</option><option value="2">⚡ サンダーストーム</option><option value="3">🌈 レインボーウェーブ</option><option value="4">🌀 ブラックホール</option><option value="5">🎨 ツーカラー</option><option value="6">💥 爆風連鎖</option></select><div id="skillDescription" class="skill-description" aria-live="polite"></div></div>
+   </section>
+   <section class="app-page" id="page-gacha">
+    <div class="page-heading">🎰 スキルガチャ</div>
+    <div id="gachaPanel" class="gacha-panel" aria-label="スキルガチャ">
+     <div class="gacha-title">✨ SKILL GACHA ✨</div>
+     <div class="gacha-sub">1回300ジェム／10連3,000ジェム。引いたスキルが1レベル上昇！</div>
+     <div class="gacha-gems">所持ジェム：<span id="gachaGemCount">0</span> 💎</div>
+     <div class="gacha-actions"><button id="gachaSingle" type="button">1回ガチャ<br>300 💎</button><button id="gachaTen" type="button">10連ガチャ<br>3,000 💎</button></div>
+     <div id="gachaResult" class="gacha-result">ガチャ結果がここに表示されます</div>
+     <div class="gacha-levels" id="gachaLevels"></div>
+     <div class="gacha-note">7種類のスキルが均等な確率で選ばれます。レベル10のスキルが出た場合は20ジェムに変換されます。ジェムはゲーム内で獲得できます。</div>
+    </div>
+   </section>
+  </main>
  </div>
 </div>
 <div id="gameOverScreen" class="game-over-overlay" aria-live="polite">
@@ -192,10 +312,40 @@ button:disabled{opacity:.4}
 
 "use strict";
 
+function applyBackgroundTheme(theme, save=true){
+ const allowed=["neon","party","ocean","sunset"];
+ const selected=allowed.includes(theme)?theme:"neon";
+ document.body.dataset.bgTheme=selected;
+ const picker=document.getElementById("backgroundThemeSelect");
+ if(picker&&picker.value!==selected)picker.value=selected;
+ if(save){try{localStorage.setItem("panicPuzzleBackgroundTheme",selected);}catch(e){}}
+}
+let savedBackgroundTheme="neon";
+try{savedBackgroundTheme=localStorage.getItem("panicPuzzleBackgroundTheme")||"neon";}catch(e){}
+applyBackgroundTheme(savedBackgroundTheme,false);
+
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
 const W=320,H=320,R=21;
 const COLORS=["#ff4e70","#36caff","#ffe34d","#59e58b"];
+const BALL_PALETTES={
+ classic:["#ff4e70","#36caff","#ffe34d","#59e58b"],
+ candy:["#ff78b7","#8b7bff","#55d9ed","#ffbd59"],
+ pastel:["#f5a8c8","#a9b8f5","#f5d78e","#9edfc4"],
+ ocean:["#00c2d1","#2585e8","#6c70d9","#75dfc1"],
+ sunset:["#ff775e","#f5a04e","#dc70a9","#9b75d7"],
+ mono:["#f5f5f5","#bfc5d1","#858d9d","#4d5668"]
+};
+let activeBallPalette="classic";
+try{const saved=localStorage.getItem("panicPuzzleBallPalette");if(saved&&BALL_PALETTES[saved])activeBallPalette=saved;}catch(e){}
+function applyBallPalette(name,save=true){
+ const selected=BALL_PALETTES[name]?name:"classic";activeBallPalette=selected;
+ const palette=BALL_PALETTES[selected];
+ for(const b of balls){if(!b.isBomb){const index=Number.isInteger(b.paletteIndex)?b.paletteIndex:Math.max(0,COLORS.indexOf(b.color));b.paletteIndex=index%palette.length;b.color=palette[b.paletteIndex];if(b.restoreColor)b.restoreColor=palette[b.paletteIndex];}}
+ const picker=document.getElementById("ballPaletteSelect");if(picker&&picker.value!==selected)picker.value=selected;
+ const preview=document.getElementById("ballPalettePreview");if(preview)Array.from(preview.children).forEach((dot,i)=>dot.style.background=palette[i]);
+ if(save){try{localStorage.setItem("panicPuzzleBallPalette",selected);}catch(e){}}
+}
 const BALL_MARKS=["♥","◆","★","▲"];
 const PLAY_TIME=60000,SKILL_COOLDOWN=3000;
 let balls=[],particles=[],rings=[],score=0,skill=0,diamonds=0,diamondEffects=[];
@@ -242,11 +392,11 @@ function renderGachaLevels(){
  const gemEl=document.getElementById("gachaGemCount");if(gemEl)gemEl.textContent=diamonds.toLocaleString("ja-JP");
 }
 function openGacha(){
- const panel=document.getElementById("gachaPanel");if(panel)panel.classList.add("open");
+ switchAppPage("gacha");
  renderGachaLevels();
  document.getElementById("gachaResult").textContent="スキルを引いてレベルアップしよう！";
 }
-function closeGacha(){const panel=document.getElementById("gachaPanel");if(panel)panel.classList.remove("open");}
+function closeGacha(){switchAppPage("home");}
 function drawSkillGacha(count){
  const cost=count===10?3000:300;
  if(diamonds<cost){document.getElementById("gachaResult").textContent="ジェムが足りないよ！ あと"+(cost-diamonds)+"ジェム必要です。";return;}
@@ -263,6 +413,30 @@ function drawSkillGacha(count){
  result.textContent=(count===10?"✨ 10連ガチャ結果 ✨\n":"✨ ガチャ結果 ✨\n")+results.join("\n")+(refunds?"\nMAX重複ボーナス：+"+refunds+"💎":"");
  renderGachaLevels();updateInfo();updateSkillDescription();
 }
+
+function switchAppPage(page){
+ document.querySelectorAll(".app-page").forEach(el=>el.classList.toggle("active",el.id==="page-"+page));
+ document.querySelectorAll(".nav-button").forEach(el=>el.classList.toggle("active",el.dataset.page===page));
+ if(page==="gacha")renderGachaLevels();
+ if(page==="ranking")loadOnlineRanking();
+ updateHubDisplays();
+}
+function updateHubDisplays(){
+ const gems=document.getElementById("appGemCount"),plazaGems=document.getElementById("plazaGemCopy");
+ if(gems)gems.textContent=diamonds.toLocaleString("ja-JP");
+ if(plazaGems)plazaGems.textContent=diamonds.toLocaleString("ja-JP")+" 💎";
+ const mission=document.getElementById("dailyMissionText"),copy=document.getElementById("plazaMissionCopy");
+ if(mission&&copy)copy.textContent=mission.textContent;
+ const summary=document.getElementById("homeSkillSummary"),select=document.getElementById("skillSelect");
+ if(summary&&select)summary.textContent="✨ 使用スキル："+(select.options[select.selectedIndex]?.text||"ランダム");
+}
+document.querySelectorAll(".nav-button").forEach(button=>button.addEventListener("click",()=>switchAppPage(button.dataset.page)));
+const backgroundThemePicker=document.getElementById("backgroundThemeSelect");
+if(backgroundThemePicker){backgroundThemePicker.value=savedBackgroundTheme;backgroundThemePicker.addEventListener("change",()=>applyBackgroundTheme(backgroundThemePicker.value,true));}
+const ballPalettePicker=document.getElementById("ballPaletteSelect");
+if(ballPalettePicker){ballPalettePicker.value=activeBallPalette;ballPalettePicker.addEventListener("change",()=>applyBallPalette(ballPalettePicker.value,true));}
+applyBallPalette(activeBallPalette,false);
+const rankingRefresh=document.getElementById("rankingRefreshButton");if(rankingRefresh)rankingRefresh.addEventListener("click",loadOnlineRanking);
 
 function setupPlayerNameInput(){
  const input=document.getElementById("playerNameInput");
@@ -456,11 +630,13 @@ function playGameOverSound(){playTone(440,.2,"triangle",.05,0,330);playTone(330,
 function playTapBlastSound(){playTone(190,.12,"sawtooth",.05,0,65);playTone(760,.1,"triangle",.035,.06,320);}
 
 function makeBall(x,y,color){
- const original=color||randomColor();
+ const palette=BALL_PALETTES[activeBallPalette]||COLORS;
+ const colorIndex=color?Math.max(0,palette.indexOf(color)):Math.floor(Math.random()*palette.length);
+ const original=color||palette[colorIndex];
  const shown=twoColorMode?twoColorPalette[Math.floor(Math.random()*twoColorPalette.length)]:original;
- return{x,y,vx:(Math.random()-.5)*.5,vy:0,color:shown,restoreColor:twoColorMode?original:null,r:R,enlarged:false,isBomb:false};
+ return{x,y,vx:(Math.random()-.5)*.5,vy:0,color:shown,restoreColor:twoColorMode?original:null,paletteIndex:colorIndex,r:R,enlarged:false,isBomb:false};
 }
-function randomColor(){return COLORS[Math.floor(Math.random()*COLORS.length)]}
+function randomColor(){const palette=BALL_PALETTES[activeBallPalette]||COLORS;return palette[Math.floor(Math.random()*palette.length)]}
 
 function createBalls(){
  balls=[];
@@ -717,47 +893,30 @@ function drawEffects(){
  }
 }
 function drawArenaBackground(){
- // サイバーアリーナ風の背景。ボールの視認性を優先して模様は控えめにする
+ // 明るくシンプルなパーティー風。ボールが見やすいよう装飾は控えめ。
  ctx.save();
  const base=ctx.createLinearGradient(0,0,W,H);
- base.addColorStop(0,"#102746");base.addColorStop(.48,"#0b1931");base.addColorStop(1,"#11112d");
+ base.addColorStop(0,"#fff4fb");base.addColorStop(.52,"#edf7ff");base.addColorStop(1,"#f5efff");
  ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
- const glow1=ctx.createRadialGradient(55,48,2,55,48,150);
- glow1.addColorStop(0,"rgba(25,177,255,.19)");glow1.addColorStop(1,"rgba(25,177,255,0)");
+ const glow1=ctx.createRadialGradient(58,48,2,58,48,155);
+ glow1.addColorStop(0,"rgba(255,174,211,.28)");glow1.addColorStop(1,"rgba(255,174,211,0)");
  ctx.fillStyle=glow1;ctx.fillRect(0,0,W,H);
- const glow2=ctx.createRadialGradient(280,270,3,280,270,145);
- glow2.addColorStop(0,"rgba(151,76,255,.16)");glow2.addColorStop(1,"rgba(151,76,255,0)");
+ const glow2=ctx.createRadialGradient(270,270,3,270,270,150);
+ glow2.addColorStop(0,"rgba(157,190,255,.25)");glow2.addColorStop(1,"rgba(157,190,255,0)");
  ctx.fillStyle=glow2;ctx.fillRect(0,0,W,H);
- // 細いテックグリッド
- ctx.lineWidth=.55;ctx.strokeStyle="rgba(104,184,235,.105)";
- for(let x=16;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
- for(let y=16;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
- // 中央の薄い照準リング
- ctx.strokeStyle="rgba(91,190,255,.09)";ctx.lineWidth=1;
- for(const r of [62,104,146]){ctx.beginPath();ctx.arc(W/2,H/2,r,0,Math.PI*2);ctx.stroke()}
- // 回路パターンを四隅に配置
- ctx.strokeStyle="rgba(76,201,255,.22)";ctx.lineWidth=1.2;
- const circuits=[
-  [[0,52],[22,52],[22,34],[48,34],[48,18],[76,18]],
-  [[320,68],[296,68],[296,88],[278,88],[278,104],[258,104]],
-  [[0,258],[18,258],[18,278],[42,278],[42,298],[70,298]],
-  [[320,250],[300,250],[300,270],[280,270],[280,292],[254,292]]
- ];
- for(const pts of circuits){ctx.beginPath();ctx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ctx.lineTo(pts[i][0],pts[i][1]);ctx.stroke();for(const [x,y] of [pts[0],pts[pts.length-1]]){ctx.beginPath();ctx.arc(x,y,2.2,0,Math.PI*2);ctx.fillStyle="rgba(116,220,255,.55)";ctx.fill()}}
- // 小さな星状ライト（位置固定でちらつかない）
- for(let i=0;i<34;i++){
-  const x=(i*73+19)%W,y=(i*47+13)%H;
-  const alpha=.16+((i*7)%5)*.035;
-  ctx.fillStyle=`rgba(170,224,255,${alpha})`;ctx.fillRect(x,y,1.4,1.4);
+ // 控えめなパーティードット
+ const confetti=["rgba(255,143,184,.42)","rgba(255,207,112,.42)","rgba(117,207,205,.4)","rgba(167,151,255,.4)"];
+ for(let i=0;i<25;i++){
+  const x=(i*79+23)%W,y=(i*53+17)%H;
+  ctx.save();ctx.translate(x,y);ctx.rotate((i%5)*.32);
+  ctx.fillStyle=confetti[i%confetti.length];
+  if(i%3===0){ctx.beginPath();ctx.arc(0,0,2.2,0,Math.PI*2);ctx.fill()}
+  else ctx.fillRect(-1.2,-3,2.4,6);
+  ctx.restore();
  }
- // 画面内側のHUDコーナー
- ctx.strokeStyle="rgba(103,215,255,.45)";ctx.lineWidth=2;
- const corners=[[[8,24],[8,8],[24,8]],[[296,8],[312,8],[312,24]],[[8,296],[8,312],[24,312]],[[296,312],[312,312],[312,296]]];
- for(const c of corners){ctx.beginPath();ctx.moveTo(c[0][0],c[0][1]);ctx.lineTo(c[1][0],c[1][1]);ctx.lineTo(c[2][0],c[2][1]);ctx.stroke()}
- // 下端の走査ライン
- const scan=ctx.createLinearGradient(0,H-5,0,H);
- scan.addColorStop(0,"rgba(66,192,255,0)");scan.addColorStop(1,"rgba(66,192,255,.22)");
- ctx.fillStyle=scan;ctx.fillRect(0,H-5,W,5);
+ // 盤面の内側に柔らかな縁取り
+ ctx.strokeStyle="rgba(255,255,255,.68)";ctx.lineWidth=2;
+ ctx.strokeRect(7,7,W-14,H-14);
  ctx.restore();
 }
 function draw(){
@@ -778,6 +937,7 @@ function updateInfo(){
  document.getElementById("skillText").textContent=skill+"%";
  document.getElementById("skillFill").style.width=skill+"%";
  document.getElementById("skillButton").disabled=skill<100||skillCooldown>0||gameOver;
+ updateHubDisplays();
 }
 function addScore(n){score+=n;updateInfo()}
 
@@ -813,6 +973,55 @@ const MISSION_POOL=[
  {id:"s5d",star:5,text:"連続で12回消去する",type:"streak",target:12},
  {id:"s5e",star:5,text:"25秒以内に合計50個消す",type:"total",target:50,limit:25}
 ];
+const DAILY_MISSION_POOL=[
+ {id:"daily_clear",text:"ボールを合計120個消そう！",type:"clear",target:120,reward:70},
+ {id:"daily_big",text:"7個以上の同時消しを4回成功！",type:"big",target:4,reward:80},
+ {id:"daily_bomb",text:"ボムを3回爆発させよう！",type:"bomb",target:3,reward:70},
+ {id:"daily_skill",text:"スキルを5回発動しよう！",type:"skill",target:5,reward:80},
+ {id:"daily_combo",text:"ボールを消すのを合計18回達成！",type:"combo",target:18,reward:60}
+];
+let dailyMissionState=null;
+function localDateKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function ensureDailyMission(){
+ const today=localDateKey();
+ try{dailyMissionState=JSON.parse(localStorage.getItem("panicPuzzleDailyMission")||"null")}catch(e){dailyMissionState=null}
+ if(!dailyMissionState||dailyMissionState.date!==today){
+  // 日付から選択を固定し、同じ日なら再読み込みしても同じミッション
+  const seed=Number(today.replace(/-/g,""));
+  const index=(seed*9301+49297)%DAILY_MISSION_POOL.length;
+  const chosen=DAILY_MISSION_POOL[index];
+  dailyMissionState={date:today,id:chosen.id,progress:0,claimed:false};
+  saveDailyMission();
+ }
+ return DAILY_MISSION_POOL.find(m=>m.id===dailyMissionState.id)||DAILY_MISSION_POOL[0];
+}
+function saveDailyMission(){try{localStorage.setItem("panicPuzzleDailyMission",JSON.stringify(dailyMissionState))}catch(e){}}
+function renderDailyMission(){
+ const task=ensureDailyMission();
+ const text=document.getElementById("dailyMissionText");if(!text)return;
+ const progress=Math.min(task.target,Math.max(0,Number(dailyMissionState.progress)||0));
+ document.getElementById("dailyMissionDate").textContent=dailyMissionState.date.replace(/-/g,"/");
+ text.textContent=task.text;
+ document.getElementById("dailyProgressText").textContent=progress+" / "+task.target;
+ document.getElementById("dailyRewardText").textContent="報酬 ＋"+task.reward+" 💎";
+ document.getElementById("dailyProgressFill").style.width=(progress/task.target*100)+"%";
+ document.getElementById("dailyMissionStatus").textContent=dailyMissionState.claimed?"🎉 CLEAR！ ジェムを受け取り済み！": "今日のミッションをクリアしてジェムを獲得！";
+}
+function updateDailyMissionProgress(type,amount=1){
+ const task=ensureDailyMission();
+ if(dailyMissionState.claimed||task.type!==type)return;
+ dailyMissionState.progress=Math.min(task.target,(Number(dailyMissionState.progress)||0)+amount);
+ if(dailyMissionState.progress>=task.target&&!dailyMissionState.claimed){
+  dailyMissionState.claimed=true;
+  diamonds+=task.reward;
+  try{localStorage.setItem("panicPuzzleDiamonds",String(diamonds))}catch(e){}
+  playGemGetSound();
+  const msg=document.getElementById("message");if(msg)msg.textContent="🌟 DAILY MISSION CLEAR！ ＋"+task.reward+" 💎";
+  updateInfo();
+ }
+ saveDailyMission();renderDailyMission();
+}
+
 const MISSION_BONUS=[0,1,2,3,4,5];
 
 function chooseMission(){
@@ -990,7 +1199,7 @@ function playBombSound(){
  playTone(1180,.2,"sine",.045,.09,260);
 }
 function spawnBombBall(clearedBalls){
- if(balls.some(b=>b.isBomb)||!clearedBalls.length)return;
+ if(!clearedBalls.length)return;
  const source=clearedBalls[Math.floor(Math.random()*clearedBalls.length)];
  const x=Math.max(R+4,Math.min(W-R-4,source.x));
  const y=Math.max(R+8,Math.min(H-R-8,source.y));
@@ -1002,6 +1211,7 @@ function spawnBombBall(clearedBalls){
 }
 function detonateBomb(bomb){
  if(!bomb||!balls.includes(bomb)||gameOver)return;
+ updateDailyMissionProgress("bomb",1);
  balls=balls.filter(b=>b!==bomb);
  const blastRadius=R*3.8;
  const targets=balls.filter(b=>!b.isBomb&&Math.hypot(b.x-bomb.x,b.y-bomb.y)<=blastRadius);
@@ -1032,6 +1242,9 @@ function clearBalls(list,options={}){
  balls=balls.filter(b=>!unique.includes(b));
  const amount=unique.length;
  playClearSound(amount);
+ updateDailyMissionProgress("clear",amount);
+ updateDailyMissionProgress("combo",1);
+ if(amount>=7)updateDailyMissionProgress("big",1);
 
  // 7個以上を一度に消したら、ジェムを1〜10個ランダムで獲得。
  const earnedDiamonds=amount>=7?Math.floor(Math.random()*10)+1:0;
@@ -1176,6 +1389,7 @@ function setEffect(name,duration){
 function useSkill(){
  if(skill<100||skillCooldown>0||gameOver)return;
  skill=0;skillCooldown=SKILL_COOLDOWN;
+ updateDailyMissionProgress("skill",1);
  // 選択したスキルを発動。ランダムなら毎回抽選。
  const type=selectedSkillMode==="random"?Math.floor(Math.random()*7):Number(selectedSkillMode);
  activeSkillType=type;activeSkillLevel=skillLevels[type]||1;
@@ -1250,8 +1464,6 @@ document.getElementById("playButton").addEventListener("click",()=>{
  selectedSkillMode=document.getElementById("skillSelect").value;
  restartGame();
 });
-document.getElementById("gachaOpenButton").addEventListener("click",openGacha);
-document.getElementById("gachaClose").addEventListener("click",closeGacha);
 document.getElementById("gachaSingle").addEventListener("click",()=>drawSkillGacha(1));
 document.getElementById("gachaTen").addEventListener("click",()=>drawSkillGacha(10));
 document.getElementById("soundToggle").addEventListener("click",()=>{
@@ -1310,6 +1522,7 @@ function loop(time){
 document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
 document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
 setupPlayerNameInput();
+renderDailyMission();
 renderGachaLevels();
 loadOnlineRanking();
 updateInfo();

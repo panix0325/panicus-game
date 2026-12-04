@@ -16,7 +16,8 @@ body:before,body:after{content:"";position:fixed;pointer-events:none;z-index:0;b
 body:before{width:360px;height:360px;left:-230px;top:22%;border:1px solid rgba(68,190,255,.16);box-shadow:0 0 0 24px rgba(68,190,255,.025),0 0 0 54px rgba(68,190,255,.02),0 0 70px rgba(32,157,255,.12)}
 body:after{width:300px;height:300px;right:-210px;bottom:8%;border:1px solid rgba(178,103,255,.18);box-shadow:0 0 0 25px rgba(178,103,255,.025),0 0 0 55px rgba(178,103,255,.02),0 0 70px rgba(132,75,255,.12)}
 .game{width:100%;max-width:370px;text-align:center;position:relative;z-index:1}
-h1{margin:4px 0 12px;font-size:25px;letter-spacing:2px;color:#eaf5ff;text-shadow:0 0 8px #49baff,0 0 22px rgba(73,186,255,.55);}
+h1{margin:4px 0 8px;font-size:25px;letter-spacing:2px;color:#eaf5ff;text-shadow:0 0 8px #49baff,0 0 22px rgba(73,186,255,.55)}
+#soundToggle{margin:0 0 10px;padding:6px 12px;border:1px solid rgba(120,190,255,.45);border-radius:20px;background:rgba(255,255,255,.09);font-size:11px;color:#dff5ff;box-shadow:none}
 .info{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:9px}
 .info div{background:rgba(255,255,255,.09);border:1px solid rgba(120,190,255,.3);border-radius:10px;padding:8px 2px;font-size:12px}
 .info strong{display:block;font-size:19px;margin-top:3px}
@@ -35,6 +36,18 @@ button{margin-top:8px;padding:11px 25px;border:0;border-radius:10px;background:l
 button:disabled{opacity:.4}
 .game-over-overlay{display:none;position:absolute;inset:0;z-index:20;align-items:center;justify-content:center;padding:24px 16px;border:1px solid rgba(104,197,255,.65);border-radius:18px;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.97),rgba(5,10,27,.985) 72%);box-shadow:0 0 35px rgba(42,177,255,.28),inset 0 0 35px rgba(55,150,255,.12)}
 .game-over-content{width:100%;text-align:center}
+.start-overlay{display:flex;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;min-height:100%;transform:none;z-index:30;align-items:center;justify-content:center;padding:24px 20px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 42%,rgba(29,61,105,.99),rgba(5,10,27,1) 72%);box-shadow:none}
+.start-content{width:100%;text-align:center}
+.start-title{font-size:22px;font-weight:900;letter-spacing:3px;color:#dff5ff;text-shadow:0 0 12px rgba(70,190,255,.8);margin-bottom:28px}
+.start-high-label{font-size:14px;letter-spacing:4px;color:#ffeaa0;margin-bottom:8px}
+#startHighScore{font-size:clamp(36px,10vw,68px);line-height:1.08;font-weight:900;color:#ffe34d;text-shadow:0 0 9px rgba(255,220,55,.85),0 0 26px rgba(255,190,30,.5);margin:0 0 28px;white-space:nowrap;overflow-wrap:normal;font-variant-numeric:tabular-nums;letter-spacing:-1px}
+.start-previous-label{font-size:12px;color:#a8c8e8;letter-spacing:2px;margin-bottom:5px}
+#previousScore{font-size:25px;font-weight:800;color:#d8eaff;margin-bottom:20px}
+.skill-select-wrap{width:min(290px,88vw);margin:0 auto 18px;text-align:left}
+.skill-select-label{display:block;margin-bottom:8px;text-align:center;color:#bfeaff;font-size:13px;font-weight:800;letter-spacing:1px}
+#skillSelect{display:block;width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid rgba(105,205,255,.75);border-radius:11px;background:#142746;color:#fff;font-size:15px;font-weight:800;outline:none;box-shadow:0 0 14px rgba(65,185,255,.18)}
+#skillSelect option{background:#142746;color:#fff}
+#playButton{display:block;margin:0 auto;padding:13px 30px;min-width:190px;border:1px solid rgba(255,235,140,.8);background:linear-gradient(135deg,#ffcf35,#f08a20);color:#202033;font-size:17px;box-shadow:0 0 18px rgba(255,193,48,.32)}
 .game-over-title{font-size:23px;font-weight:900;letter-spacing:4px;color:#dff5ff;text-shadow:0 0 12px rgba(70,190,255,.8);margin-bottom:24px}
 .game-over-label{font-size:13px;letter-spacing:4px;color:#a8c8e8;margin-bottom:6px}
 #finalHighScore{font-size:25px;font-weight:900;color:#75e7ff;text-shadow:0 0 10px rgba(65,210,255,.55);margin:-14px 0 24px}
@@ -47,10 +60,11 @@ button:disabled{opacity:.4}
 <body>
 <div class="game">
 <h1>⚡ PANIC PUZZLE ⚡</h1>
+<button id="soundToggle" type="button" aria-pressed="true">🔊 音 ON</button>
 <div class="info">
 <div>スコア<strong id="score">0</strong></div>
 <div>タイム<strong id="time">1:00</strong></div>
-<div>ボール<strong id="count">100</strong></div>
+<div>ボール<strong id="count">60</strong></div>
 <div>ハイスコア<strong id="highScore">0</strong></div>
 </div>
 <div class="mission">
@@ -70,6 +84,29 @@ button:disabled{opacity:.4}
 <button id="skillButton" disabled>スキル発動！</button>
 <div id="message">同じ色のボールを3個以上つなげよう！</div>
 <div class="note">ボールをドラッグしてつなげてね</div>
+<div id="startScreen" class="start-overlay" aria-label="スタート画面">
+ <div class="start-content">
+  <div class="start-title">⚡ PANIC PUZZLE ⚡</div>
+  <div class="start-high-label">HIGH SCORE</div>
+  <div id="startHighScore">0</div>
+  <div class="start-previous-label">前回のスコア</div>
+  <div id="previousScore">0</div>
+  <div class="skill-select-wrap">
+   <label class="skill-select-label" for="skillSelect">✨ 使用するスキルを選択</label>
+   <select id="skillSelect">
+    <option value="random">🎲 ランダム</option>
+    <option value="0">💥 メガブラスト</option>
+    <option value="1">🔫 レーザービーム</option>
+    <option value="2">⚡ サンダーストーム</option>
+    <option value="3">🌈 レインボーウェーブ</option>
+    <option value="4">🌀 ブラックホール</option>
+    <option value="5">🎨 ツーカラー</option>
+    <option value="6">💥 爆風連鎖</option>
+   </select>
+  </div>
+  <button id="playButton" type="button">プレイ</button>
+ </div>
+</div>
 <div id="gameOverScreen" class="game-over-overlay" aria-live="polite">
  <div class="game-over-content">
   <div class="game-over-title">⚡ GAME OVER ⚡</div>
@@ -89,14 +126,17 @@ button:disabled{opacity:.4}
 
 const canvas=document.getElementById("game");
 const ctx=canvas.getContext("2d");
-const W=320,H=320,R=14;
+const W=320,H=320,R=18;
 const COLORS=["#ff4e70","#36caff","#ffe34d","#59e58b"];
 const PLAY_TIME=60000,SKILL_COOLDOWN=3000;
 let balls=[],particles=[],rings=[],score=0,skill=0;
-let highScore=0;
-try{highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0}catch(e){highScore=0}
-let timeRemaining=PLAY_TIME,gameOver=false,lastFrameTime=0;
+let highScore=0,lastScore=0;
+try{highScore=Number(localStorage.getItem("panicPuzzleHighScore")||0)||0;lastScore=Number(localStorage.getItem("panicPuzzleLastScore")||0)||0}catch(e){highScore=0;lastScore=0}
+let timeRemaining=PLAY_TIME,gameOver=true,lastFrameTime=0;
+// スキル演出中はゲームタイマーとミッション期限を一時停止
+let skillPauseStarted=0;
 let skillCooldown=0,chainMode=false,chainModeEnd=0;
+let selectedSkillMode="random";
 let selected=[],dragging=false,shake=0,lastPointer=null,backtrackLock=null;
 let effectEnd=0,effectName="",laser=[];
 let blackHole=null,thunderBolts=[];
@@ -109,6 +149,56 @@ let missionTotal=0,missionClearStreak=0,missionChainStreak=0;
 let missionColorCounts={};
 let missionTimeout=null;
 
+
+// ==============================
+// 🎵 サウンドシステム（Web Audio API）
+// ==============================
+let soundEnabled=true;
+let audioContext=null;
+function getAudioContext(){
+ try{
+  if(!soundEnabled)return null;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return null;
+  if(!audioContext)audioContext=new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume().catch(()=>{});
+  return audioContext;
+ }catch(error){return null;}
+}
+function playTone(freq,duration,wave="sine",volume=.05,delay=0,endFreq=null){
+ try{
+  const ac=getAudioContext();if(!ac)return;
+  const start=ac.currentTime+delay,osc=ac.createOscillator(),gain=ac.createGain();
+  osc.type=wave;osc.frequency.setValueAtTime(Math.max(40,freq),start);
+  if(endFreq!==null)osc.frequency.exponentialRampToValueAtTime(Math.max(40,endFreq),start+duration);
+  gain.gain.setValueAtTime(.0001,start);
+  gain.gain.exponentialRampToValueAtTime(Math.max(.0002,volume),start+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,start+duration);
+  osc.connect(gain);gain.connect(ac.destination);
+  osc.start(start);osc.stop(start+duration+.025);
+ }catch(error){}
+}
+function playClearSound(amount){
+ const count=Math.min(7,Math.max(1,Math.ceil(amount/3)));
+ for(let i=0;i<count;i++)playTone(450+i*100,.12,"sine",.045,i*.025,800+i*100);
+ playTone(1100,.18,"triangle",.05,.1,1450);
+}
+function playSkillSound(type){
+ const sounds={
+  0:[[180,.18,"sawtooth",.06,0,75],[100,.35,"triangle",.08,.12,45],[620,.15,"sine",.05,.32,1100]],
+  1:[[330,.12,"sawtooth",.05,0,880],[660,.18,"sawtooth",.05,.1,1450],[1100,.2,"triangle",.05,.2,500]],
+  2:[[110,.28,"sawtooth",.07,0,55],[720,.12,"square",.04,.12,1200],[130,.35,"triangle",.07,.2,50]],
+  3:[[440,.18,"sine",.05,0,660],[660,.18,"sine",.05,.12,880],[880,.28,"triangle",.06,.24,1400]],
+  4:[[520,.24,"sine",.05,0,180],[360,.3,"triangle",.06,.12,90],[90,.42,"sawtooth",.07,.28,45]],
+  5:[[440,.12,"sine",.05,0,660],[660,.12,"sine",.05,.1,880],[880,.2,"triangle",.06,.2,1200]],
+  6:[[150,.14,"triangle",.06,0,320],[320,.14,"sawtooth",.05,.12,180],[520,.24,"triangle",.07,.24,90]]
+ };
+ if(sounds[type])sounds[type].forEach(sound=>playTone(...sound));
+}
+function playStartSound(){playTone(520,.12,"triangle",.05,0,780);playTone(780,.18,"sine",.05,.1,1050);}
+function playGameOverSound(){playTone(440,.2,"triangle",.05,0,330);playTone(330,.32,"sine",.06,.18,165);}
+function playTapBlastSound(){playTone(190,.12,"sawtooth",.05,0,65);playTone(760,.1,"triangle",.035,.06,320);}
+
 function makeBall(x,y,color){
  const original=color||randomColor();
  const shown=twoColorMode?twoColorPalette[Math.floor(Math.random()*twoColorPalette.length)]:original;
@@ -118,24 +208,26 @@ function randomColor(){return COLORS[Math.floor(Math.random()*COLORS.length)]}
 
 function createBalls(){
  balls=[];
- const spacing=29.1,start=15.5;
- for(let row=0;row<10;row++)for(let col=0;col<10;col++)
+ // 大きめのボールを8列に並べて、最初の個数を60個にする
+ const columns=8,spacing=40,start=20;
+ for(let i=0;i<60;i++){
+  const row=Math.floor(i/columns),col=i%columns;
   balls.push(makeBall(start+col*spacing,start+row*spacing,randomColor()));
+ }
 }
 function replenishBalls(n){
- // 補充ボールは10列に並べて画面上部から素早く落下させる
- // 以前のように1列へ長く積み上げず、全消去後もすぐ次の操作を始められる
+ // 補充ボールも8列に並べ、初期配置と同じ間隔で落下させる
  let minY=0;
  for(const b of balls)minY=Math.min(minY,b.y);
- const columns=10;
- const spacing=(W-31)/9;
+ const columns=8;
+ const spacing=40;
  for(let i=0;i<n;i++){
   const col=i%columns;
   const row=Math.floor(i/columns);
-  const x=15.5+col*spacing;
+  const x=20+col*spacing;
   const y=minY-R-3-row*(R*2+1);
   const ball=makeBall(x,y,randomColor());
-  ball.vy=6.5;
+  ball.vy=9.5;
   balls.push(ball);
  }
 }
@@ -178,7 +270,7 @@ function physics(dt){
   return;
  }
  for(const b of balls){
-  b.vy=Math.min(7,b.vy+.22*step);
+  b.vy=Math.min(10,b.vy+.36*step);
   b.vx*=Math.pow(.999,step);b.vy*=Math.pow(.9995,step);
   b.x+=b.vx*step;b.y+=b.vy*step;keepInside(b);
  }
@@ -463,6 +555,7 @@ function updateMissionOnClear(list){
 
 function endGame(){
  if(gameOver)return;
+ playGameOverSound();
  gameOver=true;timeRemaining=0;selected=[];dragging=false;
  clearTimeout(missionTimeout);
  document.getElementById("message").textContent="GAME OVER";
@@ -472,17 +565,22 @@ function endGame(){
   highScore=score;
   try{localStorage.setItem("panicPuzzleHighScore",String(highScore))}catch(e){}
  }
+ lastScore=score;
+ try{localStorage.setItem("panicPuzzleLastScore",String(lastScore))}catch(e){}
  document.getElementById("finalScore").textContent=score.toLocaleString("ja-JP");
  document.getElementById("finalHighScore").textContent=highScore.toLocaleString("ja-JP");
  document.getElementById("gameOverScreen").style.display="flex";
  updateInfo();
 }
 function restartGame(){
+ // 効果音が使えない環境でも、ゲーム開始処理は必ず続行する
+ try{getAudioContext();playStartSound();}catch(error){}
  clearTimeout(missionTimeout);
- particles=[];rings=[];thunderBolts=[];blackHole=null;score=0;skill=0;timeRemaining=PLAY_TIME;gameOver=false;
+ particles=[];rings=[];thunderBolts=[];blackHole=null;score=0;skill=0;timeRemaining=PLAY_TIME;gameOver=false;skillPauseStarted=0;
  skillCooldown=0;chainMode=false;chainModeEnd=0;effectEnd=0;effectName="";megaBlastTaps=0;twoColorMode=false;twoColorPalette=[];blastClearMode=false;
  clearStreak=0;lastClearAt=0;previousMissionId=null;
  document.getElementById("gameOverScreen").style.display="none";
+ document.getElementById("startScreen").style.display="none";
  document.getElementById("message").textContent="同じ色のボールを3個以上つなげよう！";
  createBalls();showMission();updateInfo();lastFrameTime=0;
 }
@@ -495,7 +593,7 @@ function clearBalls(list){
   for(const source of unique){
    for(const other of balls){
     if(unique.includes(other)||around.includes(other))continue;
-    if(Math.hypot(source.x-other.x,source.y-other.y)<=R*2.55)around.push(other);
+    if(Math.hypot(source.x-other.x,source.y-other.y)<=R*3.3)around.push(other);
    }
   }
   unique=unique.concat(around);
@@ -503,6 +601,7 @@ function clearBalls(list){
  for(const b of unique){addParticles(b.x,b.y,b.color);rings.push({x:b.x,y:b.y,radius:5,life:1,color:b.color})}
  balls=balls.filter(b=>!unique.includes(b));
  const amount=unique.length;
+ playClearSound(amount);
  addScore(amount*(amount+2)*25);
  if(Date.now()-lastClearAt<=3000)clearStreak++;else clearStreak=1;
  lastClearAt=Date.now();
@@ -589,18 +688,19 @@ canvas.addEventListener("pointerup",finishSelection);
 canvas.addEventListener("pointercancel",finishSelection);
 
 function triggerMegaBlast(x,y){
+ playTapBlastSound();
  // タップした場所を中心に爆発。5回タップするまで連続で狙える
- const radius=62;
+ const radius=88;
  const targets=balls.filter(b=>Math.hypot(b.x-x,b.y-y)<=radius);
- for(let i=0;i<4;i++)rings.push({x,y,radius:8+i*9,life:1.15-i*.12,color:i%2?"#fff":"#59dfff"});
- for(let i=0;i<24;i++){
-  const a=Math.PI*2*i/24,s=2+Math.random()*4;
+ for(let i=0;i<6;i++)rings.push({x,y,radius:8+i*13,life:1.25-i*.1,color:i%2?"#fff":"#59dfff"});
+ for(let i=0;i<36;i++){
+  const a=Math.PI*2*i/36,s=2+Math.random()*5;
   particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.25,color:i%3===0?"#fff":"#66ddff"});
  }
  if(targets.length)clearBalls(targets);
  shake=17;
  megaBlastTaps--;
- document.getElementById("message").textContent=megaBlastTaps>0?`💥 MEGA BLAST!! あと${megaBlastTaps}回タップ！`:"💥 MEGA BLAST!! 5回発射完了！";
+ document.getElementById("message").textContent=megaBlastTaps>0?`💥 MEGA BLAST!! あと${megaBlastTaps}回タップ！`:"💥 MEGA BLAST!! 7回発射完了！";
  if(megaBlastTaps===0)effectEnd=Date.now()+1200;
  updateInfo();
 }
@@ -624,30 +724,41 @@ function setEffect(name,duration){
 function useSkill(){
  if(skill<100||skillCooldown>0||gameOver)return;
  skill=0;skillCooldown=SKILL_COOLDOWN;
- // 大量消去系の新スキル5種類だけからランダム発動
- const type=Math.floor(Math.random()*7);
+ // 選択したスキルを発動。ランダムなら毎回抽選。
+ const type=selectedSkillMode==="random"?Math.floor(Math.random()*7):Number(selectedSkillMode);
+ playSkillSound(type);
  if(type===0){
-  // メガブラスト：プレイヤーが好きな場所を5回タップして爆発させる
-  megaBlastTaps=5;
+  // メガブラスト：プレイヤーが好きな場所を7回タップして大爆発させる
+  megaBlastTaps=7;
   effectEnd=0;
-  setEffect("💥 MEGA BLAST!! 爆発させたい場所を5回タップ！",100000);
+  setEffect("💥 MEGA BLAST!! 爆発させたい場所を7回タップ！",100000);
  }else if(type===1){
-  // レーザービーム：ランダムな方向から5本のレーザーを発射
+  // レーザービーム：8本を一気に出さず、1本ずつ順番に発射
   laser=[];
-  const targets=new Set();
-  for(let i=0;i<5;i++){
+  const totalShots=8;
+  const fireLaser=(shot)=>{
+   if(shot>=totalShots){laser=[];return;}
+   laser=[];
    let a=randomEdgePoint(),b=randomEdgePoint();
    let tries=0;
    while(Math.hypot(a.x-b.x,a.y-b.y)<W*.45&&tries++<10)b=randomEdgePoint();
-   const line={x1:a.x,y1:a.y,x2:b.x,y2:b.y};laser.push(line);
-   for(const ball of balls)if(pointSegmentDistance(ball.x,ball.y,line.x1,line.y1,line.x2,line.y2)<=R+7)targets.add(ball);
-  }
-  clearBalls([...targets]);
-  setTimeout(()=>{laser=[]},750);
-  shake=16;setEffect("🔫 LASER BEAM!! 5方向から発射！",1600);
+   const line={x1:a.x,y1:a.y,x2:b.x,y2:b.y};
+   laser.push(line);
+   const targets=balls.filter(ball=>
+    pointSegmentDistance(ball.x,ball.y,line.x1,line.y1,line.x2,line.y2)<=R+14
+   );
+   clearBalls(targets);
+   playTone(880+shot*85,.12,"sawtooth",.055,0,1320+shot*85);
+   shake=12;
+   setTimeout(()=>{laser=[];},180);
+   if(shot+1<totalShots)setTimeout(()=>fireLaser(shot+1),280);
+   else setTimeout(()=>{laser=[];},280);
+  };
+  fireLaser(0);
+  setEffect("🔫 LASER BEAM!! 1本ずつ連続発射！",2600);
  }else if(type===2){
-  // サンダーストーム：ランダムな30個へ雷を落とす
-  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,30);
+  // サンダーストーム：最大45個へ雷を落とす
+  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,45);
   for(const b of targets){
    const points=[{x:b.x+(Math.random()-.5)*45,y:0}];
    let x=points[0].x;
@@ -655,7 +766,7 @@ function useSkill(){
    points.push({x:b.x,y:b.y});thunderBolts.push({points,life:1});
   }
   clearBalls(targets);shake=16;
-  setEffect("⚡ THUNDER STORM!! 30個消去！",1800);
+  setEffect("⚡ THUNDER STORM!! 最大45個消去！",1800);
  }else if(type===3){
   // レインボーウェーブ：画面全体のボールを一掃
   const targets=[...balls];
@@ -664,24 +775,35 @@ function useSkill(){
   setEffect("🌈 RAINBOW WAVE!! 全消去！",2200);
  }else if(type===4){
   // ブラックホール：吸い寄せてからまとめて消去
-  blackHole={start:Date.now(),duration:850};
+  blackHole={start:Date.now(),duration:1400};
   rings.push({x:W/2,y:H/2,radius:12,life:1.5,color:"#bd75ff"});
   setEffect("🌀 BLACK HOLE!! 吸い込み中！",1800);
  }else if(type===5){
-  // 2色モード：4色の中から2色を選び、8秒間その2色だけにする
+  // 2色モード：4色の中から2色を選び、12秒間その2色だけにする
   twoColorPalette=[...COLORS].sort(()=>Math.random()-.5).slice(0,2);
   twoColorMode=true;
   for(const b of balls){b.restoreColor=b.color;b.color=twoColorPalette[Math.floor(Math.random()*2)];}
-  setEffect("🎨 TWO COLOR!! 8秒間2色モード！",8000);
+  setEffect("🎨 TWO COLOR!! 12秒間2色モード！",12000);
  }else{
-  // 爆風連鎖：消したボールの周囲も一緒に消す
+  // 爆風連鎖：消したボールの周囲をさらに広範囲で消す
   blastClearMode=true;
-  setEffect("💥 BLAST CHAIN!! 消した周りも消える！",8000);
+  setEffect("💥 BLAST CHAIN!! 広範囲の爆風が12秒続く！",12000);
  }
  updateInfo();
 }
 document.getElementById("skillButton").addEventListener("click",useSkill);
 document.getElementById("restartButton").addEventListener("click",restartGame);
+document.getElementById("playButton").addEventListener("click",()=>{
+ selectedSkillMode=document.getElementById("skillSelect").value;
+ restartGame();
+});
+document.getElementById("soundToggle").addEventListener("click",()=>{
+ soundEnabled=!soundEnabled;
+ const button=document.getElementById("soundToggle");
+ button.textContent=soundEnabled?"🔊 音 ON":"🔇 音 OFF";
+ button.setAttribute("aria-pressed",String(soundEnabled));
+ if(soundEnabled){getAudioContext();playTone(720,.12,"sine",.04);}
+});
 
 function checkEffect(){
  const now=Date.now();
@@ -704,10 +826,23 @@ function loop(time){
  const dt=lastFrameTime?Math.min(time-lastFrameTime,50):16.67;
  lastFrameTime=time;
  if(!gameOver){
-  timeRemaining-=dt;
-  if(timeRemaining<=0)endGame();
+  const now=Date.now();
+  // スキルの演出・効果が続いている間は残り時間を減らさない
+  const skillActive=(effectEnd>now)||megaBlastTaps>0||!!blackHole||twoColorMode||blastClearMode;
+  if(skillActive){
+   if(!skillPauseStarted)skillPauseStarted=now;
+  }else if(skillPauseStarted){
+   // 一時停止した分だけミッション期限も後ろへずらす
+   const pausedFor=now-skillPauseStarted;
+   if(mission&&mission.limit)missionDeadline+=pausedFor;
+   skillPauseStarted=0;
+  }
+  if(!skillActive){
+   timeRemaining-=dt;
+   if(timeRemaining<=0)endGame();
+  }
   if(skillCooldown>0)skillCooldown=Math.max(0,skillCooldown-dt);
-  if(mission&&mission.limit&&Date.now()>=missionDeadline)missionFail();
+  if(mission&&mission.limit&&now>=missionDeadline)missionFail();
   updateMissionTimer();
   physics(dt);
  }
@@ -715,8 +850,8 @@ function loop(time){
  requestAnimationFrame(loop);
 }
 
-createBalls();
-showMission();
+document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
+document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
 updateInfo();
 requestAnimationFrame(loop);
 

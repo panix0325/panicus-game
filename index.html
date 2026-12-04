@@ -59,6 +59,30 @@ button:disabled{opacity:.4}
 #skillSelect option{background:#142746;color:#fff}
 .skill-description{margin-top:9px;padding:10px 12px;border:1px solid rgba(105,205,255,.38);border-radius:10px;background:rgba(13,31,58,.82);color:#d8edff;font-size:12px;line-height:1.55;text-align:left;min-height:58px;box-shadow:inset 0 0 12px rgba(55,160,255,.08)}
 .skill-description strong{display:block;color:#7fe1ff;font-size:13px;margin-bottom:3px}
+
+#gachaOpenButton{display:block;margin:10px auto 0;padding:11px 22px;min-width:190px;border:1px solid rgba(128,225,255,.75);background:linear-gradient(135deg,#235e9b,#6339a7);color:#fff;font-size:14px;box-shadow:0 0 16px rgba(75,190,255,.25)}
+.gacha-panel{display:none;width:min(320px,92vw);max-height:78vh;overflow:auto;margin:12px auto;padding:14px;border:1px solid rgba(125,215,255,.7);border-radius:15px;background:linear-gradient(145deg,rgba(18,45,82,.98),rgba(20,18,55,.98));box-shadow:0 0 24px rgba(60,170,255,.22);text-align:left}
+/* ガチャはタイトル画面内に展開せず、独立した全画面ページとして表示 */
+.gacha-panel.open{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100vw;height:100vh;height:100dvh;max-height:none;overflow-y:auto;box-sizing:border-box;margin:0;padding:28px 16px;background:radial-gradient(ellipse at 50% 35%,rgba(29,61,105,.99),rgba(5,10,27,1) 75%);border:0;border-radius:0;box-shadow:none;text-align:center;animation:gachaPageIn .22s ease-out}
+.gacha-panel.open>*{width:min(420px,92vw);box-sizing:border-box}
+.gacha-panel.open .gacha-levels{max-height:42vh;overflow-y:auto}
+@keyframes gachaPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.gacha-panel.open{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gacha-title{text-align:center;font-size:18px;font-weight:900;color:#ffe68b;text-shadow:0 0 10px rgba(255,205,80,.35);margin-bottom:5px}
+.gacha-sub{text-align:center;color:#b9dfff;font-size:11px;margin-bottom:10px}
+.gacha-gems{text-align:center;font-weight:900;color:#7ff3ff;font-size:15px;margin:8px 0}
+.gacha-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gacha-actions button{margin:0;padding:10px 5px;font-size:13px}
+#gachaSingle{background:linear-gradient(135deg,#2388c8,#4966c8)}
+#gachaTen{background:linear-gradient(135deg,#d58a28,#b94d9a)}
+.gacha-result{min-height:38px;margin:10px 0;padding:8px;border-radius:9px;background:rgba(0,0,0,.22);color:#fff1b5;font-size:12px;line-height:1.5;text-align:center;white-space:pre-line}
+.gacha-levels{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.gacha-level{padding:7px 8px;border:1px solid rgba(130,190,255,.25);border-radius:8px;background:rgba(255,255,255,.055);font-size:11px;color:#e5f3ff;line-height:1.45}
+.gacha-level strong{display:block;color:#8fe7ff;font-size:12px}
+.gacha-level .stars{color:#ffd96a;letter-spacing:1px}
+#gachaClose{display:block;width:100%;margin-top:10px;background:rgba(255,255,255,.12);border:1px solid rgba(170,210,255,.35);font-size:12px;padding:9px}
+.gacha-note{font-size:10px;color:#9eb9d8;line-height:1.45;margin-top:8px;text-align:center}
+
 .player-name-wrap{width:min(290px,88vw);margin:0 auto 12px;text-align:left}
 .player-name-wrap label{display:block;text-align:center;color:#bfeaff;font-size:13px;font-weight:800;margin-bottom:7px}
 #playerNameInput{display:block;width:100%;padding:11px 13px;border:1px solid rgba(105,205,255,.65);border-radius:10px;background:#142746;color:#fff;font-size:16px;font-weight:700;text-align:center;outline:none}
@@ -84,7 +108,7 @@ button:disabled{opacity:.4}
 <div>タイム<strong id="time">1:00</strong></div>
 <div>ボール<strong id="count">60</strong></div>
 <div>ハイスコア<strong id="highScore">0</strong></div>
-<div>💎ダイヤ<strong id="diamondCount">0</strong></div>
+<div>💎ジェム<strong id="diamondCount">0</strong></div>
 </div>
 <div class="mission">
 <div class="mission-top">
@@ -134,6 +158,20 @@ button:disabled{opacity:.4}
    <div id="skillDescription" class="skill-description" aria-live="polite"></div>
   </div>
   <button id="playButton" type="button">プレイ</button>
+  <button id="gachaOpenButton" type="button">🎰 スキルガチャ・強化</button>
+  <div id="gachaPanel" class="gacha-panel" aria-label="スキルガチャ">
+   <div class="gacha-title">✨ SKILL GACHA ✨</div>
+   <div class="gacha-sub">1回300ジェム／10連3,000ジェム。引いたスキルが1レベル上昇！</div>
+   <div class="gacha-gems">所持ジェム：<span id="gachaGemCount">0</span> 💎</div>
+   <div class="gacha-actions">
+    <button id="gachaSingle" type="button">1回ガチャ<br>300 💎</button>
+    <button id="gachaTen" type="button">10連ガチャ<br>3,000 💎</button>
+   </div>
+   <div id="gachaResult" class="gacha-result">ガチャ結果がここに表示されます</div>
+   <div class="gacha-levels" id="gachaLevels"></div>
+   <div class="gacha-note">7種類のスキルが均等な確率で選ばれます。レベル10のスキルが出た場合は20ジェムに変換されます。ジェムはゲーム内で獲得できます。</div>
+   <button id="gachaClose" type="button">タイトルに戻る</button>
+  </div>
  </div>
 </div>
 <div id="gameOverScreen" class="game-over-overlay" aria-live="polite">
@@ -175,10 +213,57 @@ try{
 }catch(e){highScore=0;lastScore=0;diamonds=0;playerId="p"+Date.now().toString(36)+Math.random().toString(36).slice(2)}
 let playerName="player";
 try{playerName=localStorage.getItem("panicPuzzlePlayerName")||"player";}catch(e){}
+const SKILL_NAMES=["メガブラスト","ソードストライク","サンダーストーム","レインボーウェーブ","ブラックホール","ツーカラー","爆風連鎖"];
+let skillLevels=[1,1,1,1,1,1,1];
+try{
+ const saved=JSON.parse(localStorage.getItem("panicPuzzleSkillLevels")||"null");
+ if(Array.isArray(saved)&&saved.length===7)skillLevels=saved.map(v=>Math.max(1,Math.min(10,Math.floor(Number(v)||1))));
+}catch(e){}
+let activeSkillLevel=1,activeSkillType=-1,megaBlastRadius=76,megaBlastScoreMultiplier=.85,swordHitBonus=-4,blastRadiusMultiplier=2.7;
 function normalizePlayerName(value){
  const cleaned=String(value||"").replace(/[<>\\]/g,"").trim().slice(0,16);
  return cleaned||"player";
 }
+function saveSkillLevels(){
+ try{localStorage.setItem("panicPuzzleSkillLevels",JSON.stringify(skillLevels));}catch(e){}
+}
+function renderGachaLevels(){
+ const host=document.getElementById("gachaLevels");if(!host)return;
+ host.replaceChildren();
+ const icons=["💥","⚔️","⚡","🌈","🌀","🎨","💥"];
+ SKILL_NAMES.forEach((name,i)=>{
+  const item=document.createElement("div");item.className="gacha-level";
+  const title=document.createElement("strong");title.textContent=icons[i]+" "+name;
+  const level=document.createElement("div");level.className="stars";level.textContent="Lv."+skillLevels[i]+" / 10";
+  const bar=document.createElement("div");bar.style.cssText="height:5px;background:#10182a;border-radius:8px;overflow:hidden;margin-top:5px";
+  const fill=document.createElement("div");fill.style.cssText="height:100%;width:"+(skillLevels[i]*10)+"%;background:linear-gradient(90deg,#35d7ff,#c36bff);box-shadow:0 0 8px #67dfff";bar.append(fill);
+  item.append(title,level,bar);host.append(item);
+ });
+ const gemEl=document.getElementById("gachaGemCount");if(gemEl)gemEl.textContent=diamonds.toLocaleString("ja-JP");
+}
+function openGacha(){
+ const panel=document.getElementById("gachaPanel");if(panel)panel.classList.add("open");
+ renderGachaLevels();
+ document.getElementById("gachaResult").textContent="スキルを引いてレベルアップしよう！";
+}
+function closeGacha(){const panel=document.getElementById("gachaPanel");if(panel)panel.classList.remove("open");}
+function drawSkillGacha(count){
+ const cost=count===10?3000:300;
+ if(diamonds<cost){document.getElementById("gachaResult").textContent="ジェムが足りないよ！ あと"+(cost-diamonds)+"ジェム必要です。";return;}
+ diamonds-=cost;
+ const results=[];let refunds=0;
+ for(let n=0;n<count;n++){
+  const index=Math.floor(Math.random()*7);
+  if(skillLevels[index]<10){skillLevels[index]++;results.push(SKILL_NAMES[index]+" Lv."+skillLevels[index]+"！");}
+  else{diamonds+=20;refunds+=20;results.push(SKILL_NAMES[index]+" MAX！ +20💎");}
+ }
+ saveSkillLevels();
+ try{localStorage.setItem("panicPuzzleDiamonds",String(diamonds));}catch(e){}
+ const result=document.getElementById("gachaResult");
+ result.textContent=(count===10?"✨ 10連ガチャ結果 ✨\n":"✨ ガチャ結果 ✨\n")+results.join("\n")+(refunds?"\nMAX重複ボーナス：+"+refunds+"💎":"");
+ renderGachaLevels();updateInfo();updateSkillDescription();
+}
+
 function setupPlayerNameInput(){
  const input=document.getElementById("playerNameInput");
  const status=document.getElementById("playerNameStatus");
@@ -242,20 +327,31 @@ let selectedSkillMode="random";
 
 const SKILL_DETAILS={
  random:{name:"🎲 ランダム",detail:"スキルゲージが満タンになるたび、7種類のスキルからランダムで1つ発動します。"},
- 0:{name:"💥 メガブラスト",detail:"画面を好きな場所で7回タップ！タップした場所の近くにあるボールを爆発でまとめて消します。"},
- 1:{name:"⚔️ ソードストライク",detail:"大きな剣が画面をまっすぐ横切って飛びます！剣が通過したライン上のボールを消去します。"},
- 2:{name:"⚡ サンダーストーム",detail:"雷が最大18個のボールに落ちて、一気に消します。"},
- 3:{name:"🌈 レインボーウェーブ",detail:"画面上のボールをすべて消去する強力な全体攻撃です。"},
- 4:{name:"🌀 ブラックホール",detail:"ボールを画面中央へ吸い寄せ、最後にまとめて消去します。"},
- 5:{name:"🎨 ツーカラー",detail:"ボールの色を2色だけに変更！12秒間、同じ色をつなげやすくなります。"},
- 6:{name:"💥 爆風連鎖",detail:"12秒間、ボールを消したときの爆風範囲が広がり、周囲のボールも巻き込んで消します。"}
+ 0:{name:"💥 メガブラスト",detail:"好きな場所をタップして爆発！レベルが上がるほど範囲・回数・スコア倍率が強化されます。"},
+ 1:{name:"⚔️ ソードストライク",detail:"大きな剣がランダム方向から高速で飛来！レベルが上がるほど本数と攻撃幅が強化されます。"},
+ 2:{name:"⚡ サンダーストーム",detail:"雷がランダムなボールに落ちて消去！レベルが上がるほど攻撃対象が増えます。"},
+ 3:{name:"🌈 レインボーウェーブ",detail:"ボールをまとめて消去！レベルが上がるほど消去率とスコア倍率が上昇します。"},
+ 4:{name:"🌀 ブラックホール",detail:"ボールを画面中央へ吸い寄せて消去！レベルが上がるほど吸引力とスコア倍率が強化されます。"},
+ 5:{name:"🎨 ツーカラー",detail:"ボールの色を2色だけに変更！レベルが上がるほど効果時間が長くなります。"},
+ 6:{name:"💥 爆風連鎖",detail:"消したボールの周囲も爆風で巻き込みます。レベルが上がるほど範囲が強化されます。"}
 };
 function updateSkillDescription(){
  const select=document.getElementById("skillSelect");
  const panel=document.getElementById("skillDescription");
  if(!select||!panel)return;
  const detail=SKILL_DETAILS[select.value]||SKILL_DETAILS.random;
- panel.innerHTML="<strong>"+detail.name+"</strong>"+detail.detail;
+ const level=select.value==="random"?null:skillLevels[Number(select.value)];
+ let stats="";
+ if(level){const lv=level;
+  if(select.value==="0")stats="<br>爆発範囲："+Math.round(76+(lv-1)*57/9)+" / タップ回数："+(4+Math.floor((lv-1)*6/9))+"回 / スコア倍率：×"+(.85+(lv-1)*.65/9).toFixed(2);
+  if(select.value==="1")stats="<br>剣の本数："+(5+Math.floor((lv-1)*8/9))+"本 / 攻撃幅も段階強化";
+  if(select.value==="2")stats="<br>最大攻撃対象："+(10+Math.round((lv-1)*26/9))+"個";
+  if(select.value==="3")stats="<br>消去率："+Math.round((.65+(lv-1)*.35/9)*100)+"% / スコア倍率：×"+(.85+(lv-1)*.87/9).toFixed(2);
+  if(select.value==="4")stats="<br>吸引力："+(.12+(lv-1)*.325/9).toFixed(3)+" / スコア倍率：×"+(.85+(lv-1)*.735/9).toFixed(2);
+  if(select.value==="5")stats="<br>効果時間："+(10+(lv-1)*12.8/9).toFixed(1)+"秒";
+  if(select.value==="6")stats="<br>爆風範囲倍率：×"+(2.7+(lv-1)*2.58/9).toFixed(2)+" / 効果時間："+(10-(lv-1)*2/9).toFixed(1)+"秒（Lv.10で8秒）";
+ }
+ panel.innerHTML="<strong>"+detail.name+(level?"　Lv."+level:"")+"</strong>"+detail.detail+(level?"<br><span style=\"color:#ffe18a\">強化レベル："+level+" / 10</span>":"")+stats;
 }
 
 let selected=[],dragging=false,shake=0,lastPointer=null,backtrackLock=null;
@@ -362,7 +458,7 @@ function playTapBlastSound(){playTone(190,.12,"sawtooth",.05,0,65);playTone(760,
 function makeBall(x,y,color){
  const original=color||randomColor();
  const shown=twoColorMode?twoColorPalette[Math.floor(Math.random()*twoColorPalette.length)]:original;
- return{x,y,vx:(Math.random()-.5)*.5,vy:0,color:shown,restoreColor:twoColorMode?original:null,r:R,enlarged:false};
+ return{x,y,vx:(Math.random()-.5)*.5,vy:0,color:shown,restoreColor:twoColorMode?original:null,r:R,enlarged:false,isBomb:false};
 }
 function randomColor(){return COLORS[Math.floor(Math.random()*COLORS.length)]}
 
@@ -417,13 +513,13 @@ function physics(dt){
  if(blackHole){
   const elapsed=Date.now()-blackHole.start;
   for(const b of balls){
-   b.x+=(W/2-b.x)*Math.min(.22*step,.42);
-   b.y+=(H/2-b.y)*Math.min(.22*step,.42);
+   b.x+=(W/2-b.x)*Math.min((blackHole.pull||.22)*step,.48);
+   b.y+=(H/2-b.y)*Math.min((blackHole.pull||.22)*step,.48);
    b.vx*=.65;b.vy*=.65;
   }
   if(elapsed>=blackHole.duration){
-   const swallowed=[...balls];blackHole=null;
-   clearBalls(swallowed);
+   const swallowed=[...balls];const scoreMultiplier=blackHole.scoreMultiplier||1;blackHole=null;
+   clearBalls(swallowed,{scoreMultiplier});
    rings.push({x:W/2,y:H/2,radius:12,life:1.4,color:"#bd75ff"});
    shake=18;
   }
@@ -437,7 +533,23 @@ function physics(dt){
  solveCollisions();
 }
 function drawBall(b){
- const r=b.r,g=ctx.createRadialGradient(b.x-r*.35,b.y-r*.4,r*.08,b.x,b.y,r*1.15);
+ const r=b.r;
+ if(b.isBomb){
+  const pulse=.5+.5*Math.sin(Date.now()*.012);
+  ctx.save();
+  ctx.shadowColor="#ff9d35";ctx.shadowBlur=17+pulse*12;
+  const bombGrad=ctx.createRadialGradient(b.x-r*.32,b.y-r*.4,2,b.x,b.y,r*1.15);
+  bombGrad.addColorStop(0,"#fff4b0");bombGrad.addColorStop(.22,"#ffbd4a");bombGrad.addColorStop(.68,"#e94b37");bombGrad.addColorStop(1,"#541d45");
+  ctx.beginPath();ctx.arc(b.x,b.y,r,0,Math.PI*2);ctx.fillStyle=bombGrad;ctx.fill();
+  ctx.lineWidth=2.4;ctx.strokeStyle=`rgba(255,239,170,${.72+pulse*.28})`;ctx.stroke();
+  // 爆弾の導火線と火花
+  ctx.lineCap="round";ctx.beginPath();ctx.moveTo(b.x+r*.18,b.y-r*.78);ctx.quadraticCurveTo(b.x+r*.42,b.y-r*1.12,b.x+r*.72,b.y-r*1.02);ctx.strokeStyle="#ffe7a1";ctx.lineWidth=3;ctx.stroke();
+  ctx.beginPath();ctx.arc(b.x+r*.75,b.y-r*1.03,2.6+pulse*1.5,0,Math.PI*2);ctx.fillStyle="#fff7c2";ctx.fill();
+  ctx.font=`bold ${Math.round(r*.9)}px Arial`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#fff8e8";ctx.shadowColor="#fff2a6";ctx.shadowBlur=8;ctx.fillText("✦",b.x,b.y+1);
+  ctx.restore();
+  return;
+ }
+ const g=ctx.createRadialGradient(b.x-r*.35,b.y-r*.4,r*.08,b.x,b.y,r*1.15);
  g.addColorStop(0,"#e8f1ff");g.addColorStop(.16,b.color);g.addColorStop(.72,b.color);g.addColorStop(1,"rgba(0,0,0,.48)");
  const linked=selected.includes(b);
  ctx.save();
@@ -529,7 +641,7 @@ function updateEffects(dt){
  swordLaunchTimer-=dt;
  if(swordLaunchQueue.length&&swordLaunchTimer<=0){
   const shot=swordLaunchQueue.shift();
-  const targets=balls.filter(ball=>distanceToSegment(ball.x,ball.y,shot.x,shot.y,shot.endX,shot.endY)<=R+17);
+  const targets=balls.filter(ball=>distanceToSegment(ball.x,ball.y,shot.x,shot.y,shot.endX,shot.endY)<=R+17+swordHitBonus);
   clearBalls(targets);
   swordProjectiles.push({...shot,travel:0,trail:1});
   addSkillBurst(shot.x,shot.y,"#8beaff",42);
@@ -660,6 +772,7 @@ function updateInfo(){
  document.getElementById("score").textContent=score;
  document.getElementById("highScore").textContent=highScore.toLocaleString("ja-JP");
   const diamondEl=document.getElementById("diamondCount");if(diamondEl)diamondEl.textContent=diamonds.toLocaleString("ja-JP");
+  const gachaGemEl=document.getElementById("gachaGemCount");if(gachaGemEl)gachaGemEl.textContent=diamonds.toLocaleString("ja-JP");
  document.getElementById("time").textContent=formatTime(timeRemaining);
  document.getElementById("count").textContent=balls.length;
  document.getElementById("skillText").textContent=skill+"%";
@@ -870,7 +983,38 @@ function restartGame(){
  createBalls();showMission();updateInfo();lastFrameTime=0;
 }
 
-function clearBalls(list){
+function playBombSound(){
+ if(!soundEnabled)return;
+ playTone(125,.22,"sawtooth",.085,0,48);
+ playTone(680,.16,"triangle",.065,.035,210);
+ playTone(1180,.2,"sine",.045,.09,260);
+}
+function spawnBombBall(clearedBalls){
+ if(balls.some(b=>b.isBomb)||!clearedBalls.length)return;
+ const source=clearedBalls[Math.floor(Math.random()*clearedBalls.length)];
+ const x=Math.max(R+4,Math.min(W-R-4,source.x));
+ const y=Math.max(R+8,Math.min(H-R-8,source.y));
+ balls.push({x,y,vx:(Math.random()-.5)*.7,vy:-1.1,color:"#ff7548",restoreColor:null,r:R*1.02,enlarged:false,isBomb:true});
+ rings.push({x,y,radius:8,life:1.1,color:"#ffb347"});
+ document.getElementById("message").textContent="💣 ボムボール出現！タップして周りを消そう！";
+ playTone(920,.11,"sine",.055,0,1320);
+ playTone(1320,.16,"triangle",.045,.08,760);
+}
+function detonateBomb(bomb){
+ if(!bomb||!balls.includes(bomb)||gameOver)return;
+ balls=balls.filter(b=>b!==bomb);
+ const blastRadius=R*3.8;
+ const targets=balls.filter(b=>!b.isBomb&&Math.hypot(b.x-bomb.x,b.y-bomb.y)<=blastRadius);
+ addParticles(bomb.x,bomb.y,"#ffb347");
+ rings.push({x:bomb.x,y:bomb.y,radius:12,life:1.65,color:"#ff8b3d"});
+ rings.push({x:bomb.x,y:bomb.y,radius:24,life:1.25,color:"#fff0a8"});
+ shake=15;
+ playBombSound();
+ document.getElementById("message").textContent="💥 BOMB BLAST!! 周囲を一掃！";
+ if(targets.length)clearBalls(targets,{noBomb:true});
+ else updateInfo();
+}
+function clearBalls(list,options={}){
  let unique=[...new Set(list)];
  if(unique.length<1)return;
  if(blastClearMode){
@@ -878,18 +1022,19 @@ function clearBalls(list){
   for(const source of unique){
    for(const other of balls){
     if(unique.includes(other)||around.includes(other))continue;
-    if(Math.hypot(source.x-other.x,source.y-other.y)<=R*3.3)around.push(other);
+    if(Math.hypot(source.x-other.x,source.y-other.y)<=R*blastRadiusMultiplier)around.push(other);
    }
   }
   unique=unique.concat(around);
  }
- for(const b of unique){addParticles(b.x,b.y,b.color);rings.push({x:b.x,y:b.y,radius:5,life:1,color:b.color})}
+ const clearedForBomb=unique.filter(b=>!b.isBomb).map(b=>({x:b.x,y:b.y}));
+ for(const b of unique){addParticles(b.x,b.y,b.color);rings.push({x:b.x,y:b.y,radius:5,life:1,color:b.isBomb?"#ffad45":b.color})}
  balls=balls.filter(b=>!unique.includes(b));
  const amount=unique.length;
  playClearSound(amount);
 
- // 1回の消去で10個ごとにダイヤ1個。20個なら2個、30個なら3個。
- const earnedDiamonds=Math.floor(amount/10);
+ // 7個以上を一度に消したら、ジェムを1〜10個ランダムで獲得。
+ const earnedDiamonds=amount>=7?Math.floor(Math.random()*10)+1:0;
  if(earnedDiamonds>0){
   diamonds+=earnedDiamonds;
   try{localStorage.setItem("panicPuzzleDiamonds",String(diamonds))}catch(e){}
@@ -899,17 +1044,20 @@ function clearBalls(list){
    diamondEffects.push({x:cx+(Math.random()-.5)*48,y:cy+(Math.random()-.5)*38,
     vx:(Math.random()-.5)*2.8,vy:-1.5-Math.random()*2.5,life:1.8,spin:Math.random()*Math.PI});
   }
-  document.getElementById("message").textContent="💎 DIAMOND GET! ＋"+earnedDiamonds+"個";
+  document.getElementById("message").textContent="💎 GEM GET! ＋"+earnedDiamonds+"個";
   playGemGetSound();
  }
- addScore(amount*(amount+2)*40);
+ addScore(Math.round(amount*(amount+2)*40*(Number(options.scoreMultiplier)||1)));
  if(Date.now()-lastClearAt<=3000)clearStreak++;else clearStreak=1;
  lastClearAt=Date.now();
  updateMissionOnClear(unique);
  const wasSkillFull=skill>=100;
- if(skillCooldown<=0)skill=Math.min(100,skill+amount*5);
+ // 爆風連鎖中は巻き込み消去が多くてもゲージが急増しないよう、獲得量を通常の20%にする
+ if(skillCooldown<=0){const chargeGain=amount*4.5*(blastClearMode?0.2:1);skill=Math.min(100,skill+chargeGain);}
  if(!wasSkillFull&&skill>=100)playSkillReadySound();
  replenishBalls(amount);
+ // 12個以上の消去で約30%の確率でボムが出現（ボム爆発からは再出現しない）
+ if(!options.noBomb&&amount>=12&&Math.random()<.30)spawnBombBall(clearedForBomb);
  shake=Math.min(9,amount*.5);updateInfo();
 }
 function neighbors(a,b){
@@ -926,7 +1074,7 @@ function findBall(x,y){
  return found;
 }
 function addSelection(b){
- if(!b)return;
+ if(!b||b.isBomb)return;
  // つなぎ戻しは一度の操作で1個だけ。ポインターが同じボール上に
  // 留まっている間に、連続して複数個消えないようにする。
  const existingIndex=selected.indexOf(b);
@@ -954,7 +1102,9 @@ canvas.addEventListener("pointerdown",e=>{
   canvas.setPointerCapture(e.pointerId);
   return;
  }
- const b=findBall(p.x,p.y);if(!b)return;
+ const tappedBomb=balls.find(b=>b.isBomb&&Math.hypot(b.x-p.x,b.y-p.y)<=b.r+18);
+ if(tappedBomb){detonateBomb(tappedBomb);canvas.setPointerCapture(e.pointerId);return;}
+ const b=findBall(p.x,p.y);if(!b||b.isBomb)return;
  dragging=true;selected=[];backtrackLock=null;lastPointer=p;addSelection(b);canvas.setPointerCapture(e.pointerId);
 });
 canvas.addEventListener("pointermove",e=>{
@@ -965,7 +1115,7 @@ canvas.addEventListener("pointermove",e=>{
  if(!candidate&&selected.length){
   const last=selected[selected.length-1];let best=Infinity;
   for(const b of balls){
-   if(selected.includes(b)||b.color!==last.color||!neighbors(last,b))continue;
+   if(b.isBomb||selected.includes(b)||b.color!==last.color||!neighbors(last,b))continue;
    const d=Math.hypot(b.x-p.x,b.y-p.y);
    if(d<Math.max(54,b.r+36)&&d<best){candidate=b;best=d;}
   }
@@ -992,17 +1142,17 @@ canvas.addEventListener("pointercancel",finishSelection);
 function triggerMegaBlast(x,y){
  playTapBlastSound();
  // タップした場所を中心に爆発。5回タップするまで連続で狙える
- const radius=88;
+ const radius=megaBlastRadius;
  const targets=balls.filter(b=>Math.hypot(b.x-x,b.y-y)<=radius);
  for(let i=0;i<6;i++)rings.push({x,y,radius:8+i*13,life:1.25-i*.1,color:i%2?"#fff":"#59dfff"});
  for(let i=0;i<36;i++){
   const a=Math.PI*2*i/36,s=2+Math.random()*5;
   particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1.25,color:i%3===0?"#fff":"#66ddff"});
  }
- if(targets.length)clearBalls(targets);
+ if(targets.length)clearBalls(targets,{scoreMultiplier:megaBlastScoreMultiplier});
  shake=17;
  megaBlastTaps--;
- document.getElementById("message").textContent=megaBlastTaps>0?`💥 MEGA BLAST!! あと${megaBlastTaps}回タップ！`:"💥 MEGA BLAST!! 7回発射完了！";
+ document.getElementById("message").textContent=megaBlastTaps>0?`💥 MEGA BLAST!! あと${megaBlastTaps}回タップ！`:"💥 MEGA BLAST!! 発射完了！";
  if(megaBlastTaps===0)effectEnd=Date.now()+1200;
  updateInfo();
 }
@@ -1028,23 +1178,30 @@ function useSkill(){
  skill=0;skillCooldown=SKILL_COOLDOWN;
  // 選択したスキルを発動。ランダムなら毎回抽選。
  const type=selectedSkillMode==="random"?Math.floor(Math.random()*7):Number(selectedSkillMode);
+ activeSkillType=type;activeSkillLevel=skillLevels[type]||1;
+ const lv=activeSkillLevel;
+ megaBlastRadius=76+(lv-1)*(57/9);
+ megaBlastScoreMultiplier=.85+(lv-1)*(.65/9);
+ swordHitBonus=-4+(lv-1)*(19.3/9);
+ blastRadiusMultiplier=2.7+(lv-1)*(2.58/9);
  playSkillSound(type);
  if(type===0){
   // メガブラスト：プレイヤーが好きな場所を7回タップして大爆発させる
-  megaBlastTaps=7;
-  addSkillBurst(W/2,H/2,"#ff9b42",110);
+  megaBlastTaps=4+Math.floor((lv-1)*6/9);
+  addSkillBurst(W/2,H/2,"#ff9b42",110+(lv-1)*7);
   effectEnd=0;
-  setEffect("💥 MEGA BLAST!! 爆発させたい場所を7回タップ！",100000);
+  setEffect("💥 MEGA BLAST!! 爆発させたい場所を"+megaBlastTaps+"回タップ！",100000);
  }else if(type===1){
   // ソードストライク：大きな剣が水平一直線に飛び抜ける
   swordProjectiles=[];swordLaunchQueue=[];swordLaunchTimer=0;
-  const swordCount=7;
+  const swordCount=5+Math.floor((lv-1)*8/9);
   for(let shot=0;shot<swordCount;shot++)swordLaunchQueue.push(makeSwordPath());
   shake=15;
   setEffect("⚔️ SWORD STRIKE!! 蒼き大剣が高速連続斬撃！",1500);
  }else if(type===2){
   // サンダーストーム：雷の本数を抑えて最大18個へ落とす
-  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,18);
+  const thunderTargetCount=Math.min(balls.length,10+Math.round((lv-1)*26/9));
+  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,thunderTargetCount);
   for(const b of targets){
    const points=[{x:b.x+(Math.random()-.5)*45,y:0}];
    let x=points[0].x;
@@ -1053,31 +1210,34 @@ function useSkill(){
   }
   for(const b of targets)addSkillBurst(b.x,b.y,"#83eaff",34);
   clearBalls(targets);shake=16;
-  setEffect("⚡ THUNDER STORM!! 最大18個消去！",1800);
+  setEffect("⚡ THUNDER STORM!! 最大"+thunderTargetCount+"個消去！",1800);
  }else if(type===3){
   // レインボーウェーブ：画面全体のボールを一掃
-  const targets=[...balls];
+  const clearRate=.65+(lv-1)*(.35/9);
+  const targets=[...balls].sort(()=>Math.random()-.5).slice(0,Math.ceil(balls.length*clearRate));
   for(let i=0;i<7;i++)rings.push({x:W/2,y:H/2,radius:8+i*7,life:1.5,color:COLORS[i%COLORS.length]});
   addSkillBurst(W/2,H/2,"#ff79e8",145);
-  clearBalls(targets);shake=20;
-  setEffect("🌈 RAINBOW WAVE!! 全消去！",2200);
+  clearBalls(targets,{scoreMultiplier:.85+(lv-1)*(.87/9)});shake=20;
+  setEffect("🌈 RAINBOW WAVE!! 全消去・スコアボーナスLv."+lv,2200);
  }else if(type===4){
   // ブラックホール：吸い寄せてからまとめて消去
-  blackHole={start:Date.now(),duration:1400};
-  addSkillBurst(W/2,H/2,"#c184ff",125);
+  blackHole={start:Date.now(),duration:1400,pull:.12+(lv-1)*(.325/9),scoreMultiplier:.85+(lv-1)*(.735/9)};
+  addSkillBurst(W/2,H/2,"#c184ff",125+(lv-1)*5);
   rings.push({x:W/2,y:H/2,radius:12,life:1.5,color:"#bd75ff"});
-  setEffect("🌀 BLACK HOLE!! 吸い込み中！",1800);
+  setEffect("🌀 BLACK HOLE!! Lv."+lv+" 吸引強化！",1800+(lv-1)*100);
  }else if(type===5){
   // 2色モード：4色の中から2色を選び、12秒間その2色だけにする
   twoColorPalette=[...COLORS].sort(()=>Math.random()-.5).slice(0,2);
   twoColorMode=true;
   for(const b of balls){b.restoreColor=b.color;b.color=twoColorPalette[Math.floor(Math.random()*2)];addSkillBurst(b.x,b.y,b.color,26);}
-  setEffect("🎨 TWO COLOR!! 12秒間2色モード！",12000);
+  const twoColorDuration=10000+(lv-1)*(12800/9);
+  setEffect("🎨 TWO COLOR!! Lv."+lv+"・"+Math.round(twoColorDuration/1000)+"秒間2色モード！",twoColorDuration);
  }else{
   // 爆風連鎖：消したボールの周囲をさらに広範囲で消す
   blastClearMode=true;
   for(const b of balls)addSkillBurst(b.x,b.y,"#ff8a42",30);
-  setEffect("💥 BLAST CHAIN!! 広範囲の爆風が12秒続く！",12000);
+  const blastDuration=Math.round((5000+(lv-1)*(5000/9))/100)*100; // Lv.1=5秒、Lv.10=10秒。レベルが高いほど長い
+  setEffect("💥 BLAST CHAIN!! Lv."+lv+"・爆風範囲強化！",blastDuration);
  }
  updateInfo();
 }
@@ -1090,6 +1250,10 @@ document.getElementById("playButton").addEventListener("click",()=>{
  selectedSkillMode=document.getElementById("skillSelect").value;
  restartGame();
 });
+document.getElementById("gachaOpenButton").addEventListener("click",openGacha);
+document.getElementById("gachaClose").addEventListener("click",closeGacha);
+document.getElementById("gachaSingle").addEventListener("click",()=>drawSkillGacha(1));
+document.getElementById("gachaTen").addEventListener("click",()=>drawSkillGacha(10));
 document.getElementById("soundToggle").addEventListener("click",()=>{
  soundEnabled=!soundEnabled;
  const button=document.getElementById("soundToggle");
@@ -1146,6 +1310,7 @@ function loop(time){
 document.getElementById("startHighScore").textContent=highScore.toLocaleString("ja-JP");
 document.getElementById("previousScore").textContent=lastScore.toLocaleString("ja-JP");
 setupPlayerNameInput();
+renderGachaLevels();
 loadOnlineRanking();
 updateInfo();
 requestAnimationFrame(loop);
